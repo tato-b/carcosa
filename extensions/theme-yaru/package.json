@@ -1,0 +1,30 @@
+{
+  "name": "theme-yaru",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "categories": [
+    "Themes"
+  ],
+  "version": "1.0.0",
+  "publisher": "vscode",
+  "license": "MIT",
+  "engines": {
+    "vscode": "*"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "Yaru Dark",
+        "label": "%yaruDarkThemeLabel%",
+        "uiTheme": "vs-dark",
+        "path": "./themes/yaru-dark.json"
+      },
+      {
+        "id": "Yaru Light",
+        "label": "%yaruLightThemeLabel%",
+        "uiTheme": "vs",
+        "path": "./themes/yaru-light.json"
+      }
+    ]
+  }
+}

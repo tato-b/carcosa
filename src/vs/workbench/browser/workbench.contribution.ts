@@ -290,7 +290,7 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
 					localize('windowDensityLayout.default', "Uses the standard spacing between workbench parts and a taller title bar in the Agents window."),
 					localize('windowDensityLayout.compact', "Removes the gaps between workbench parts and reduces their internal spacing to provide more room for content. Uses a shorter title bar in the Agents window."),
 				],
-				'default': ModernUIDensity.Default,
+				'default': ModernUIDensity.Compact,
 				'markdownDescription': localize({ key: 'windowDensityLayout', comment: ['{0} is a placeholder for a setting identifier.'] }, "Controls the spacing density of the workbench layout. Applies in the Agents window and when {0} is enabled in the editor window.", '`#workbench.experimental.modernUI#`'),
 				layoutOverridable: true
 			},
@@ -889,7 +889,7 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
 			},
 			[LayoutSettings.MODERN_UI_FROSTED_GLASS]: {
 				type: 'boolean',
-				default: true,
+				default: false,
 				scope: ConfigurationScope.APPLICATION,
 				included: isNative,
 				markdownDescription: localize({ key: 'modernUIFrostedGlass', comment: ['{0} and {1} are placeholders for setting identifiers.'] }, "Adds a softly blurred background to menus, the Command Palette, and other pop-ups. Available in the Agents window and in editor windows with {0} enabled. Always respects reduced transparency in your operating system's accessibility settings, as well as {1}. Uses solid backgrounds in high contrast themes or when the effect isn't supported. Turn this off if you notice display or performance issues. Your operating system's own menus and dialogs are unchanged.", '`#workbench.experimental.modernUI#`', '`#workbench.reduceTransparency#`'),
@@ -910,7 +910,7 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
 					localize('modernUIEditorTabStyle.connected', "Connect the active tab to the editor surface with an outside border and curved shoulders."),
 					localize('modernUIEditorTabStyle.pill', "Show editor tabs as separate rounded pills."),
 				],
-				'default': ModernUIEditorTabStyle.Connected,
+				'default': ModernUIEditorTabStyle.Pill,
 				'tags': ['experimental'],
 				'markdownDescription': localize({ key: 'modernUIEditorTabStyle', comment: ['{0} is a placeholder for a setting identifier.'] }, "Controls the editor tab style when {0} is enabled, and the chat and side-panel tab style in the Agents window. High contrast themes retain explicit selection and focus borders.", '`#workbench.experimental.modernUI#`'),
 			},

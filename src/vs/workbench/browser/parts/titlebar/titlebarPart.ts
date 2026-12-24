@@ -24,6 +24,7 @@ import { IInstantiationService, ServicesAccessor } from '../../../../platform/in
 import { Emitter, Event } from '../../../../base/common/event.js';
 import { IStorageService, StorageScope } from '../../../../platform/storage/common/storage.js';
 import { Parts, IWorkbenchLayoutService, ActivityBarPosition, LayoutSettings, EditorActionsLocation, EditorTabsMode, isCompactMenuInTitlebar } from '../../../services/layout/browser/layoutService.js';
+import { GNOME_STYLE_SETTING, GNOME_TITLEBAR_HEIGHT, isGnomeStyle } from '../../../services/layout/browser/gnomeStyle.js';
 import { createActionViewItem, fillInActionBarActions } from '../../../../platform/actions/browser/menuEntryActionViewItem.js';
 import { Action2, IMenu, IMenuService, MenuId, registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { IContextKey, IContextKeyService } from '../../../../platform/contextkey/common/contextkey.js';
@@ -234,6 +235,9 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 	get minimumHeight(): number {
 		const wcoEnabled = isWeb && isWCOEnabled();
 		let value = this.isCommandCenterVisible || wcoEnabled ? DEFAULT_CUSTOM_TITLEBAR_HEIGHT : 30;
+		if (isGnomeStyle(this.configurationService)) {
+			value = GNOME_TITLEBAR_HEIGHT;
+		}
 		if (wcoEnabled) {
 			value = Math.max(value, getWCOTitlebarAreaRect(getWindow(this.element))?.height ?? 0);
 		}
@@ -375,6 +379,10 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 	protected onConfigurationChanged(event: IConfigurationChangeEvent): void {
 		if (event.affectsConfiguration(LayoutSettings.MODERN_UI)) {
 			this.updateStyles();
+		}
+
+		if (event.affectsConfiguration(GNOME_STYLE_SETTING)) {
+			this._onDidChange.fire(undefined);
 		}
 
 		// Custom menu bar (disabled if auxiliary)

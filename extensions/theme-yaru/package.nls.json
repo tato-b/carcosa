@@ -1,0 +1,6 @@
+{
+	"displayName": "Yaru Themes",
+	"description": "Dark and light themes with the colors of GNOME applications on Ubuntu, and the Adwaita Dark colors in the terminal",
+	"yaruDarkThemeLabel": "Yaru Dark",
+	"yaruLightThemeLabel": "Yaru Light"
+}

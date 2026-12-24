@@ -6,7 +6,7 @@
 import { Codicon } from '../../../../base/common/codicons.js';
 import type { IStringDictionary } from '../../../../base/common/collections.js';
 import { IJSONSchemaSnippet } from '../../../../base/common/jsonSchema.js';
-import { isMacintosh, isWindows } from '../../../../base/common/platform.js';
+import { isMacintosh, isMacintoshHost, isWeb, isWindows } from '../../../../base/common/platform.js';
 import { isString } from '../../../../base/common/types.js';
 import { localize } from '../../../../nls.js';
 import { ConfigurationScope, Extensions, IConfigurationRegistry, type IConfigurationPropertySchema } from '../../../../platform/configuration/common/configurationRegistry.js';
@@ -181,6 +181,7 @@ export const terminalConfiguration: IStringDictionary<IConfigurationPropertySche
 	[TerminalSettingId.FontFamily]: {
 		markdownDescription: localize('terminal.integrated.fontFamily', "Controls the font family of the terminal. Defaults to {0}'s value.", '`#editor.fontFamily#`'),
 		type: 'string',
+		...(isMacintoshHost && !isWeb ? { default: '\'Ubuntu Mono\', \'Ubuntu Sans Mono\', monospace' } : undefined)
 	},
 	[TerminalSettingId.FontRendering]: {
 		markdownDescription: localize('terminal.integrated.fontRendering', "Controls how terminal text is antialiased on high-DPI displays."),
@@ -241,7 +242,7 @@ export const terminalConfiguration: IStringDictionary<IConfigurationPropertySche
 	[TerminalSettingId.MinimumContrastRatio]: {
 		markdownDescription: localize('terminal.integrated.minimumContrastRatio', "When set, the foreground color of each cell will change to try meet the contrast ratio specified. Note that this will not apply to `powerline` characters per #146406. Example values:\n\n- 1: Do nothing and use the standard theme colors.\n- 4.5: [WCAG AA compliance (minimum)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html) (default).\n- 7: [WCAG AAA compliance (enhanced)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast7.html).\n- 21: White on black or black on white."),
 		type: 'number',
-		default: 4.5,
+		default: isMacintoshHost && !isWeb ? 1 : 4.5, // GNOME Terminal shows the colors of the palette as they are
 		tags: ['accessibility']
 	},
 	[TerminalSettingId.TabStopWidth]: {

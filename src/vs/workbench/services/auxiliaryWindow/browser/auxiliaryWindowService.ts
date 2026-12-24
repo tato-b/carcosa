@@ -15,6 +15,7 @@ import { MarkdownString } from '../../../../base/common/htmlContent.js';
 import { Disposable, DisposableStore, IDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
 import { mark } from '../../../../base/common/performance.js';
 import { applyLinuxDom } from '../../../../base/browser/linuxDom.js';
+import { addLinuxFonts } from '../../../../base/browser/linuxFonts.js';
 import { isFirefox, isMacintoshHost, isWeb } from '../../../../base/common/platform.js';
 import Severity from '../../../../base/common/severity.js';
 import { localize } from '../../../../nls.js';
@@ -437,6 +438,7 @@ export class BrowserAuxiliaryWindowService extends Disposable implements IAuxili
 
 		if (auxiliaryWindow && isMacintoshHost && !isWeb) {
 			applyLinuxDom(auxiliaryWindow as Window & typeof globalThis);
+			await addLinuxFonts(auxiliaryWindow as Window & typeof globalThis);
 		}
 
 		return auxiliaryWindow?.window;

@@ -6,6 +6,7 @@
 /* eslint-disable no-restricted-globals */
 
 import { applyLinuxDom } from '../../../base/browser/linuxDom.js';
+import { loadLinuxFonts } from '../../../base/browser/linuxFonts.js';
 import { getPartsSplashColors, getPartsSplashLayoutMetrics, getPartsSplashPartRadius } from './partsSplash.js';
 
 (async function () {
@@ -520,7 +521,7 @@ import { getPartsSplashColors, getPartsSplashLayoutMetrics, getPartsSplashPartRa
 				workbenchUrl = new URL(`vs/workbench/workbench.desktop.main.js`, baseUrl).href;
 			}
 
-			const result = await import(workbenchUrl);
+			const [result] = await Promise.all([import(workbenchUrl), safeProcess.platform === 'darwin' ? loadLinuxFonts(new URL('../', baseUrl)) : undefined]);
 			if (developerDeveloperKeybindingsDisposable && removeDeveloperKeybindingsAfterLoad) {
 				developerDeveloperKeybindingsDisposable();
 			}

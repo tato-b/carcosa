@@ -878,10 +878,18 @@ const SHADOW_ROOT_CSS = /* css */ `
 	:host-context(.windows:lang(ja)) { font-family: "Segoe WPC", "Segoe UI", "Yu Gothic UI", "Meiryo UI", sans-serif; }
 	:host-context(.windows:lang(ko)) { font-family: "Segoe WPC", "Segoe UI", "Malgun Gothic", "Dotom", sans-serif; }
 
-	:host-context(.linux) { font-family: system-ui, "Ubuntu", "Droid Sans", sans-serif; }
-	:host-context(.linux:lang(zh-Hans)) { font-family: system-ui, "Ubuntu", "Droid Sans", "Source Han Sans SC", "Source Han Sans CN", "Source Han Sans", sans-serif; }
-	:host-context(.linux:lang(zh-Hant)) { font-family: system-ui, "Ubuntu", "Droid Sans", "Source Han Sans TC", "Source Han Sans TW", "Source Han Sans", sans-serif; }
-	:host-context(.linux:lang(ja)) { font-family: system-ui, "Ubuntu", "Droid Sans", "Source Han Sans J", "Source Han Sans JP", "Source Han Sans", sans-serif; }
-	:host-context(.linux:lang(ko)) { font-family: system-ui, "Ubuntu", "Droid Sans", "Source Han Sans K", "Source Han Sans JR", "Source Han Sans", "UnDotum", "FBaekmuk Gulim", sans-serif; }
+	:host-context(.linux) { font-family: "Ubuntu Sans", system-ui, "Ubuntu", "Droid Sans", sans-serif; }
+	:host-context(.linux:lang(zh-Hans)) { font-family: "Ubuntu Sans", system-ui, "Ubuntu", "Droid Sans", "Source Han Sans SC", "Source Han Sans CN", "Source Han Sans", sans-serif; }
+	:host-context(.linux:lang(zh-Hant)) { font-family: "Ubuntu Sans", system-ui, "Ubuntu", "Droid Sans", "Source Han Sans TC", "Source Han Sans TW", "Source Han Sans", sans-serif; }
+	:host-context(.linux:lang(ja)) { font-family: "Ubuntu Sans", system-ui, "Ubuntu", "Droid Sans", "Source Han Sans J", "Source Han Sans JP", "Source Han Sans", sans-serif; }
+	:host-context(.linux:lang(ko)) { font-family: "Ubuntu Sans", system-ui, "Ubuntu", "Droid Sans", "Source Han Sans K", "Source Han Sans JR", "Source Han Sans", "UnDotum", "FBaekmuk Gulim", sans-serif; }
 	${getContextViewMenuMotionCss(':host-context(.modern-ui.monaco-enable-motion)')}
+
+	/* What gnomeStyle.css does for the menus outside of a shadow root */
+	:host-context(.gnome-style) .monaco-menu.monaco-menu { border-radius: 6px; }
+	:host-context(.gnome-style) .monaco-menu.monaco-menu .monaco-action-bar.vertical { padding: 4px 0; }
+	:host-context(.gnome-style) .monaco-menu.monaco-menu .monaco-action-bar.vertical .action-menu-item { height: 28px; margin: 0; border-radius: 0; outline: none !important; }
+	:host-context(.gnome-style) .monaco-menu.monaco-menu .monaco-action-bar.vertical .action-item.focused > .action-menu-item { background-color: var(--vscode-menu-selectionBackground) !important; color: var(--vscode-menu-selectionForeground) !important; }
+	:host-context(.gnome-style) .monaco-menu.monaco-menu .monaco-action-bar.vertical .keybinding { opacity: 0.55; }
+	:host-context(.gnome-style) .monaco-menu.monaco-menu .monaco-action-bar.vertical .action-label.separator { margin: 4px 0 !important; }
 `;

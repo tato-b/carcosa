@@ -2,6 +2,7 @@
 // person who uses the computer, and takes a picture of the window with its corners and shadow.
 
 #import <AppKit/AppKit.h>
+#import <objc/runtime.h>
 #include <dlfcn.h>
 #include <node_api.h>
 
@@ -89,7 +90,15 @@ static napi_value capture(napi_env env, napi_callback_info info) {
 	return nullptr;
 }
 
+// The clipboard of the app under test is not the one of the user
+static void isolatePasteboard() {
+	static NSPasteboard* own = [NSPasteboard pasteboardWithUniqueName];
+	Method method = class_getClassMethod(NSPasteboard.class, @selector(generalPasteboard));
+	method_setImplementation(method, imp_implementationWithBlock(^(id) { return own; }));
+}
+
 static napi_value init(napi_env env, napi_value exports) {
+	isolatePasteboard();
 	napi_property_descriptor properties[] = {
 		{ "key", nullptr, key, nullptr, nullptr, nullptr, napi_default, nullptr },
 		{ "mouse", nullptr, mouse, nullptr, nullptr, nullptr, napi_default, nullptr },

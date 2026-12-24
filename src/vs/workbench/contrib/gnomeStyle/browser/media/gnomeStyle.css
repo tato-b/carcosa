@@ -1,0 +1,239 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) the Tuxedit contributors. All rights reserved.
+ *  Licensed under the MIT License. See LICENSE.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+/*
+ * The shapes and sizes of a GTK application with the Yaru theme on Ubuntu 24.04, on top of the Modern UI.
+ * Colors are the business of the color theme: what is here is relative to the foreground.
+ */
+
+.gnome-style.monaco-workbench {
+	--gnome-hover: color-mix(in srgb, var(--vscode-foreground) 7%, transparent);
+	--gnome-active: color-mix(in srgb, var(--vscode-foreground) 10%, transparent);
+	--gnome-active-hover: color-mix(in srgb, var(--vscode-foreground) 13%, transparent);
+	--gnome-pressed: color-mix(in srgb, var(--vscode-foreground) 16%, transparent);
+	--gnome-separator: color-mix(in srgb, var(--vscode-foreground) 15%, transparent);
+}
+
+/* ---- Header bar ---- */
+
+.gnome-style.monaco-workbench .part.titlebar {
+	box-shadow: none;
+}
+
+.gnome-style.monaco-workbench .part.titlebar > .titlebar-container {
+	padding: 0 6px;
+	/* The light edge that the header bar has at its top */
+	box-shadow: inset 0 1px color-mix(in srgb, var(--vscode-foreground) 7%, transparent);
+}
+
+.gnome-style.monaco-workbench .part.titlebar.inactive > * {
+	opacity: 0.75;
+}
+
+/* A title without the search field, as the one of a window that was split off */
+.gnome-style.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title:not(:has(> .command-center)) {
+	font-weight: 700;
+}
+
+.gnome-style.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .menubar .menubar-menu-title {
+	border-radius: 6px;
+	padding: 3px 8px;
+}
+
+.gnome-style.monaco-workbench .part.titlebar .command-center .action-item.command-center-center {
+	height: 32px;
+	border-radius: 6px;
+	font-weight: 400;
+}
+
+.gnome-style.monaco-workbench .part.titlebar .monaco-action-bar .action-item > .action-label.codicon {
+	border-radius: 6px;
+	padding: 6px;
+}
+
+/* Minimize, maximize and close: round buttons with an icon of 16px */
+
+.gnome-style.monaco-workbench.linux:not(.web) .part.titlebar .window-controls-container:not(.wco-enabled) {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	width: calc(100px / var(--zoom-factor, 1));
+}
+
+.gnome-style.monaco-workbench.linux:not(.web) .part.titlebar .titlebar-container.counter-zoom .window-controls-container:not(.wco-enabled) {
+	width: 100px;
+}
+
+.gnome-style.monaco-workbench.fullscreen .part.titlebar .window-controls-container {
+	display: none !important;
+}
+
+.gnome-style.monaco-workbench .part.titlebar .window-controls-container > .window-icon {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	margin: 0 2px;
+	border-radius: 9999px;
+	transition: background-color 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gnome-style.monaco-workbench .part.titlebar .window-controls-container > .window-icon,
+.gnome-style.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-close {
+	background-color: var(--gnome-active);
+}
+
+.gnome-style.monaco-workbench .part.titlebar .window-controls-container > .window-icon:hover,
+.gnome-style.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-close:hover {
+	background-color: var(--gnome-pressed);
+	color: var(--vscode-titleBar-activeForeground);
+}
+
+.gnome-style.monaco-workbench .part.titlebar .window-controls-container > .window-icon:active,
+.gnome-style.monaco-workbench .part.titlebar .window-controls-container > .window-icon.window-close:active {
+	background-color: color-mix(in srgb, var(--vscode-foreground) 30%, transparent);
+}
+
+.gnome-style.monaco-workbench .part.titlebar .window-controls-container > .window-icon::before {
+	content: '';
+	width: 16px;
+	height: 16px;
+	background-color: currentColor;
+	mask: var(--gnome-window-icon) center / 16px 16px no-repeat;
+}
+
+.gnome-style.monaco-workbench .window-controls-container > .window-minimize {
+	--gnome-window-icon: url('gnome-minimize.svg');
+}
+
+.gnome-style.monaco-workbench .window-controls-container > .window-max-restore {
+	--gnome-window-icon: url('gnome-maximize.svg');
+}
+
+.gnome-style.monaco-workbench .window-controls-container > .window-max-restore.codicon-chrome-restore {
+	--gnome-window-icon: url('gnome-restore.svg');
+}
+
+.gnome-style.monaco-workbench .window-controls-container > .window-close {
+	--gnome-window-icon: url('gnome-close.svg');
+}
+
+/* ---- Buttons ---- */
+
+.gnome-style .monaco-button,
+.gnome-style.monaco-workbench .monaco-dialog-box .dialog-buttons .monaco-button {
+	border-radius: 6px;
+}
+
+.gnome-style .monaco-dialog-box .dialog-buttons .monaco-button {
+	min-height: 32px;
+}
+
+/* ---- Entries ---- */
+
+.gnome-style .monaco-inputbox,
+.gnome-style .monaco-select-box {
+	border-radius: 6px;
+}
+
+/* ---- Menus ---- */
+
+.gnome-style .monaco-menu-container .monaco-scrollable-element,
+.gnome-style.monaco-workbench .monaco-menu {
+	border-radius: 0 0 6px 6px;
+}
+
+.gnome-style .context-view .monaco-menu-container .monaco-scrollable-element,
+.gnome-style .context-view .monaco-menu {
+	border-radius: 6px;
+}
+
+.gnome-style .monaco-menu .monaco-action-bar.vertical {
+	padding: 4px 0;
+}
+
+.gnome-style .monaco-menu .monaco-action-bar.vertical .action-menu-item {
+	height: 28px;
+	margin: 0;
+	border-radius: 0;
+	outline: none !important;
+}
+
+.gnome-style .monaco-menu .monaco-action-bar.vertical .action-item.focused > .action-menu-item {
+	background-color: var(--vscode-menu-selectionBackground) !important;
+	color: var(--vscode-menu-selectionForeground) !important;
+}
+
+.gnome-style .monaco-menu .monaco-action-bar.vertical .action-item.focused > .action-menu-item > :is(.menu-item-check, .submenu-indicator) {
+	color: inherit !important;
+}
+
+.gnome-style .monaco-menu .monaco-action-bar.vertical .keybinding {
+	opacity: 0.55;
+}
+
+.gnome-style .monaco-menu .monaco-action-bar.vertical .action-label.separator {
+	margin: 4px 0 !important;
+}
+
+/* ---- Tabs: libadwaita's tab bar ---- */
+
+.gnome-style.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title.tabs:not(.compact-height) {
+	--editor-group-tab-height: 34px !important;
+}
+
+.gnome-style.modern-ui-tabs .part.editor .tabs-container > .tab {
+	border-radius: 9px;
+}
+
+.gnome-style.modern-ui-tabs.monaco-workbench .part.editor .tabs-container > .tab > .tab-fill {
+	border-radius: 9px;
+	border: none;
+	transition: background-color 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* The line between two tabs that have no background */
+.gnome-style.modern-ui-tabs .part.editor .tabs-container > .tab:not(:last-child, .active, .selected, :hover, .sticky-compact):not(:has(+ :is(.active, .selected, :hover)))::after {
+	content: '';
+	position: absolute;
+	inset-block: 7px;
+	inset-inline-end: 0;
+	width: 1px;
+	background-color: var(--gnome-separator);
+	pointer-events: none;
+}
+
+.gnome-style.modern-ui-tabs .part.editor .tabs-container > .tab > .tab-actions .action-label {
+	border-radius: 9999px !important;
+}
+
+/* ---- Lists and scroll bars ---- */
+
+.gnome-style .monaco-scrollable-element > .scrollbar > .slider {
+	box-sizing: border-box;
+	/* The slider is thinner than the area that one can grab */
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background-clip: padding-box;
+	transition: background-color 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gnome-style .monaco-editor .overflow-guard > .monaco-scrollable-element > .scrollbar.vertical > .slider {
+	border-width: 4px;
+}
+
+.gnome-style .monaco-editor .overflow-guard > .monaco-scrollable-element > .scrollbar.horizontal > .slider {
+	border-width: 3px;
+}
+
+/* ---- Pop-ups ---- */
+
+.gnome-style.monaco-workbench .monaco-dialog-box,
+.gnome-style.monaco-workbench .quick-input-widget {
+	border-radius: 12px;
+}
+
+.gnome-style .workbench-hover-container .monaco-hover.workbench-hover {
+	border-radius: 5px;
+}
