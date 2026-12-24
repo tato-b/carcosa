@@ -7,7 +7,7 @@ import { CharCode } from './charCode.js';
 import * as extpath from './extpath.js';
 import { Schemas } from './network.js';
 import * as paths from './path.js';
-import { isLinux, isWindows } from './platform.js';
+import { isLinuxHost as isLinux, isWindows } from './platform.js';
 import { compare as strCompare, equalsIgnoreCase } from './strings.js';
 import { URI, uriToFsPath } from './uri.js';
 

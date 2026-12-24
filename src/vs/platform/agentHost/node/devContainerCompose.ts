@@ -6,7 +6,7 @@
 import { readFile } from 'fs/promises';
 import { isEqual } from '../../../base/common/extpath.js';
 import { basename, dirname, join, resolve } from '../../../base/common/path.js';
-import { isLinux } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../base/common/platform.js';
 import { parse as parseYaml, YamlNode, YamlParseError } from '../../../base/common/yaml.js';
 import { discoverComposeFiles } from './devContainerSandbox.js';
 

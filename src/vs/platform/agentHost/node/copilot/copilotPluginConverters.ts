@@ -8,7 +8,7 @@ import type { CustomAgentConfig, MCPServerConfig, SessionHooks } from '@microsof
 import { StringSHA1 } from '../../../../base/common/hash.js';
 import { Schemas } from '../../../../base/common/network.js';
 import { dirname } from '../../../../base/common/path.js';
-import { OperatingSystem, OS } from '../../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../../base/common/platform.js';
 import { joinPath, relativePath } from '../../../../base/common/resources.js';
 import { escapeRegExpCharacters } from '../../../../base/common/strings.js';
 import { URI } from '../../../../base/common/uri.js';

@@ -221,9 +221,9 @@ function runInExternalTerminal(args: DebugProtocol.RunInTerminalRequestArguments
 	if (!externalTerminalService) {
 		if (platform.isWindows) {
 			externalTerminalService = new WindowsExternalTerminalService();
-		} else if (platform.isMacintosh) {
+		} else if (platform.isMacintoshHost) {
 			externalTerminalService = new MacExternalTerminalService();
-		} else if (platform.isLinux) {
+		} else if (platform.isLinuxHost) {
 			externalTerminalService = new LinuxExternalTerminalService();
 		} else {
 			throw new Error('external terminals not supported on this platform');

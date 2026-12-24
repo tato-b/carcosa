@@ -17,7 +17,7 @@ import { Disposable, DisposableStore, IDisposable } from '../../../base/common/l
 import { Schemas } from '../../../base/common/network.js';
 import { basename, join, normalize, posix } from '../../../base/common/path.js';
 import { getMarks, mark } from '../../../base/common/performance.js';
-import { IProcessEnvironment, isMacintosh, isWindows, OS } from '../../../base/common/platform.js';
+import { IProcessEnvironment, isMacintosh, isMacintoshHost, isWindows, OS } from '../../../base/common/platform.js';
 import { cwd } from '../../../base/common/process.js';
 import { extUriBiasedIgnorePathCase, isEqual, isEqualAuthority, normalizePath, originalFSPath, removeTrailingPathSeparator } from '../../../base/common/resources.js';
 import { assertReturnsDefined } from '../../../base/common/types.js';
@@ -478,7 +478,7 @@ export class WindowsMainService extends Disposable implements IWindowsMainServic
 			}
 		}
 
-		if (isMacintosh && openConfig.initialStartup && this.windowsStateHandler.exactRestore?.hideApplication) {
+		if (isMacintoshHost && openConfig.initialStartup && this.windowsStateHandler.exactRestore?.hideApplication) {
 			app.hide();
 		}
 
@@ -1917,7 +1917,7 @@ export class WindowsMainService extends Disposable implements IWindowsMainServic
 
 	restoreExactlyOnNextStartup(restore: boolean): void {
 		this.windowsStateHandler.setNextExactRestore(restore ? {
-			hideApplication: isMacintosh && app.isHidden()
+			hideApplication: isMacintoshHost && app.isHidden()
 		} : undefined);
 	}
 }

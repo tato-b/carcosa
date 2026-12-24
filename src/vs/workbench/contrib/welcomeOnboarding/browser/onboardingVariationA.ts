@@ -9,7 +9,7 @@ import { $, append, addDisposableListener, EventType, clearNode, getActiveWindow
 import { isCancellationError, onUnexpectedError } from '../../../../base/common/errors.js';
 import { StopWatch } from '../../../../base/common/stopwatch.js';
 import { URI } from '../../../../base/common/uri.js';
-import { isWindows, isMacintosh, isLinux } from '../../../../base/common/platform.js';
+import { isWindows, isMacintoshHost as isMacintosh, isLinux } from '../../../../base/common/platform.js';
 import { assertDefined } from '../../../../base/common/types.js';
 import { FileAccess } from '../../../../base/common/network.js';
 import { ILayoutService } from '../../../../platform/layout/browser/layoutService.js';

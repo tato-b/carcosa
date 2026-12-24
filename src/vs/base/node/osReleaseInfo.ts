@@ -14,7 +14,7 @@ type ReleaseInfo = {
 };
 
 export async function getOSReleaseInfo(errorLogger: (error: string | Error) => void): Promise<ReleaseInfo | undefined> {
-	if (Platform.isMacintosh || Platform.isWindows) {
+	if (Platform.isMacintoshHost || Platform.isWindows) {
 		return;
 	}
 

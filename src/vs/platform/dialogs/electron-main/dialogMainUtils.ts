@@ -6,7 +6,7 @@
 import { release } from 'os';
 import { mnemonicButtonLabel } from '../../../base/common/labels.js';
 import { deepClone } from '../../../base/common/objects.js';
-import { isLinux, isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isMacintoshHost as isMacintosh, isWindows } from '../../../base/common/platform.js';
 import { MessageBoxOptions } from '../../../base/parts/sandbox/common/electronTypes.js';
 import { IProductService } from '../../product/common/productService.js';
 

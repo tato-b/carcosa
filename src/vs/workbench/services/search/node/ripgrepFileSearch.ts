@@ -8,7 +8,7 @@ import * as path from '../../../../base/common/path.js';
 import * as glob from '../../../../base/common/glob.js';
 import { normalizeNFD } from '../../../../base/common/normalization.js';
 import * as extpath from '../../../../base/common/extpath.js';
-import { isMacintosh as isMac } from '../../../../base/common/platform.js';
+import { isMacintoshHost as isMac } from '../../../../base/common/platform.js';
 import * as strings from '../../../../base/common/strings.js';
 import { IFileQuery, IFolderQuery } from '../common/search.js';
 import { anchorGlob } from './ripgrepSearchUtils.js';

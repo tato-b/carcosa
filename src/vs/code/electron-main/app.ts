@@ -17,7 +17,7 @@ import { Disposable, DisposableStore, toDisposable } from '../../base/common/lif
 import { Schemas, VSCODE_AUTHORITY } from '../../base/common/network.js';
 import { join, posix } from '../../base/common/path.js';
 import { mark } from '../../base/common/performance.js';
-import { IProcessEnvironment, isLinux, isLinuxSnap, isMacintosh, isWindows, OS } from '../../base/common/platform.js';
+import { IProcessEnvironment, isLinux, isLinuxSnap, isMacintosh, isMacintoshHost, isWindows, OS } from '../../base/common/platform.js';
 import { assertType } from '../../base/common/types.js';
 import { URI } from '../../base/common/uri.js';
 import { generateUuid } from '../../base/common/uuid.js';
@@ -106,6 +106,7 @@ import { IWebviewManagerService } from '../../platform/webview/common/webviewMan
 import { WebviewMainService } from '../../platform/webview/electron-main/webviewMainService.js';
 import { AgentsWindowOpenSource, ChatSessionToOpen, extractChatSessionToOpen, isFolderToOpen, isWorkspaceToOpen, IWindowOpenable, parseExternalAgentsWindowNewSessionLinkUri } from '../../platform/window/common/window.js';
 import { FolderLocationsMainService, IFolderLocationsMainService } from '../../platform/windows/electron-main/folderLocationsMainService.js';
+import { initializeLinuxLike } from '../../platform/windows/electron-main/linuxlike.js';
 import { getAllWindowsExcludingOffscreen, isHiddenWindowMode, IWindowsMainService, OpenContext } from '../../platform/windows/electron-main/windows.js';
 import { ICodeWindow } from '../../platform/window/electron-main/window.js';
 import { WindowsMainService } from '../../platform/windows/electron-main/windowsMainService.js';
@@ -729,6 +730,9 @@ export class CodeApplication extends Disposable {
 			this.logService.error(error);
 		}
 
+		// Windows and keys like on Linux
+		initializeLinuxLike(this.environmentMainService.appRoot, this.configurationService, this.logService);
+
 		// Main process server (electron IPC based)
 		const mainProcessElectronServer = new ElectronIPCServer();
 		Event.once(this.lifecycleMainService.onWillShutdown)(e => {
@@ -1135,7 +1139,7 @@ export class CodeApplication extends Disposable {
 		}
 
 		// or if no window is open (macOS only)
-		else if (isMacintosh && windowsMainService.getWindowCount() === 0) {
+		else if (isMacintoshHost && windowsMainService.getWindowCount() === 0) {
 			this.logService.trace(`app#handleProtocolUrl() running on macOS with no window open, setting shouldOpenInNewWindow=true:`, uri.toString(true));
 
 			shouldOpenInNewWindow = true;
@@ -1329,7 +1333,7 @@ export class CodeApplication extends Disposable {
 		// External terminal
 		if (isWindows) {
 			services.set(IExternalTerminalMainService, new SyncDescriptor(WindowsExternalTerminalService));
-		} else if (isMacintosh) {
+		} else if (isMacintoshHost) {
 			services.set(IExternalTerminalMainService, new SyncDescriptor(MacExternalTerminalService));
 		} else if (isLinux) {
 			services.set(IExternalTerminalMainService, new SyncDescriptor(LinuxExternalTerminalService));
@@ -1720,7 +1724,7 @@ export class CodeApplication extends Disposable {
 		this.updateCrashReporterEnablement();
 
 		// macOS: rosetta translation warning
-		if (isMacintosh && app.runningUnderARM64Translation) {
+		if (isMacintoshHost && app.runningUnderARM64Translation) {
 			this.windowsMainService?.sendToFocused('vscode:showTranslatedBuildWarning');
 		}
 
@@ -1761,7 +1765,7 @@ export class CodeApplication extends Disposable {
 
 		// GPU crash telemetry for skia graphite out of order recording failures
 		// Refs https://github.com/microsoft/vscode/issues/284162
-		if (isMacintosh) {
+		if (isMacintoshHost) {
 			this._register(instantiationService.createInstance(GPUProcessTelemetry, () => {
 				const customApp: typeof app & { getGPULogMessages?(): IGPULogMessage[] } = app;
 				return typeof customApp.getGPULogMessages === 'function' ? customApp.getGPULogMessages() : [];

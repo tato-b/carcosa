@@ -8,7 +8,7 @@ import { localize, localize2 } from '../../nls.js';
 import { MenuRegistry, MenuId, registerAction2 } from '../../platform/actions/common/actions.js';
 import { IConfigurationRegistry, Extensions as ConfigurationExtensions, ConfigurationScope } from '../../platform/configuration/common/configurationRegistry.js';
 import { KeyMod, KeyCode } from '../../base/common/keyCodes.js';
-import { isLinux, isMacintosh, isWindows } from '../../base/common/platform.js';
+import { isLinuxHost, isMacintosh, isMacintoshHost, isWindows } from '../../base/common/platform.js';
 import { ConfigureRuntimeArgumentsAction, ToggleDevToolsAction, ReloadWindowWithExtensionsDisabledAction, OpenUserDataFolderAction, ShowGPUInfoAction, ShowContentTracingAction, StopTracing, StartTracing, StartHeapTracing } from './actions/developerActions.js';
 import { ZoomResetAction, ZoomOutAction, ZoomInAction, CloseWindowAction, SwitchWindowAction, QuickSwitchWindowAction, SwitchToMainWindowAction, FocusWindowAction, NewWindowTabHandler, ShowPreviousWindowTabHandler, ShowNextWindowTabHandler, MoveWindowTabToNewWindowHandler, MergeWindowTabsHandlerHandler, ToggleWindowTabsBarHandler, ToggleWindowAlwaysOnTopAction, DisableWindowAlwaysOnTopAction, EnableWindowAlwaysOnTopAction, CloseOtherWindowsAction } from './actions/windowActions.js';
 import { ContextKeyExpr } from '../../platform/contextkey/common/contextkey.js';
@@ -63,7 +63,7 @@ import product from '../../platform/product/common/product.js';
 	}
 
 	// Actions: Install Shell Script (macOS only)
-	if (isMacintosh) {
+	if (isMacintoshHost) {
 		registerAction2(UninstallShellScriptAction);
 	}
 
@@ -243,6 +243,7 @@ import product from '../../platform/product/common/product.js';
 				'type': 'string',
 				'enum': ['native', 'custom'],
 				'default': 'custom',
+				'included': !isMacintoshHost,
 				'scope': ConfigurationScope.APPLICATION,
 				'description': localize('titleBarStyle', "Adjust the appearance of the window title bar to be native by the OS or custom. Changes require a full restart to apply."),
 			},
@@ -292,7 +293,7 @@ import product from '../../platform/product/common/product.js';
 			'window.dialogStyle': {
 				'type': 'string',
 				'enum': ['native', 'custom'],
-				'default': 'native',
+				'default': isMacintoshHost ? 'custom' : 'native',
 				'scope': ConfigurationScope.APPLICATION,
 				'description': localize('dialogStyle', "Adjust the appearance of dialogs to be native by the OS or custom."),
 				agentsWindow: { default: 'custom' },
@@ -469,7 +470,7 @@ import product from '../../platform/product/common/product.js';
 			}
 		}
 	};
-	if (isLinux) {
+	if (isLinuxHost) {
 		schema.properties!['force-renderer-accessibility'] = {
 			type: 'boolean',
 			description: localize('argv.force-renderer-accessibility', 'Forces the renderer to be accessible. ONLY change this if you are using a screen reader on Linux. On other platforms the renderer will automatically be accessible. This flag is automatically set if you have editor.accessibilitySupport: on.'),

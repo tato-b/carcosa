@@ -12,7 +12,7 @@ import { untildify } from '../../../base/common/labels.js';
 import { Disposable } from '../../../base/common/lifecycle.js';
 import { Schemas } from '../../../base/common/network.js';
 import * as path from '../../../base/common/path.js';
-import { isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh, isWindows } from '../../../base/common/platform.js';
 import { extUri, extUriBiasedIgnorePathCase, normalizePath } from '../../../base/common/resources.js';
 import { isDefined } from '../../../base/common/types.js';
 import { URI } from '../../../base/common/uri.js';

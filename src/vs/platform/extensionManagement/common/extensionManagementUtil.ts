@@ -9,7 +9,7 @@ import { IMarkdownString, MarkdownString } from '../../../base/common/htmlConten
 import { IExtensionIdentifier, IGalleryExtension, ILocalExtension, MaliciousExtensionInfo, getTargetPlatform, IExtensionBlockingInfo, ExtensionBlockingOrigin } from './extensionManagement.js';
 import { ExtensionIdentifier, IExtension, TargetPlatform, UNDEFINED_PUBLISHER } from '../../extensions/common/extensions.js';
 import { IFileService } from '../../files/common/files.js';
-import { isLinux, platform } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux, hostPlatform as platform } from '../../../base/common/platform.js';
 import { URI } from '../../../base/common/uri.js';
 import { getErrorMessage } from '../../../base/common/errors.js';
 import { ILogService } from '../../log/common/log.js';

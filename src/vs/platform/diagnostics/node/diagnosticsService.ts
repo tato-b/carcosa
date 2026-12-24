@@ -9,7 +9,7 @@ import { Promises } from '../../../base/common/async.js';
 import { getNodeType, parse, ParseError } from '../../../base/common/json.js';
 import { Schemas } from '../../../base/common/network.js';
 import { basename, join } from '../../../base/common/path.js';
-import { isLinux, isWindows } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isWindows } from '../../../base/common/platform.js';
 import { ProcessItem } from '../../../base/common/processes.js';
 import { StopWatch } from '../../../base/common/stopwatch.js';
 import { URI } from '../../../base/common/uri.js';

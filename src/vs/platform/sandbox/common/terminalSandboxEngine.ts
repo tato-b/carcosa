@@ -8,7 +8,7 @@ import { Event } from '../../../base/common/event.js';
 import { match as globMatch } from '../../../base/common/glob.js';
 import { Disposable } from '../../../base/common/lifecycle.js';
 import { posix, win32 } from '../../../base/common/path.js';
-import { OperatingSystem, OS } from '../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../base/common/platform.js';
 import { arch } from '../../../base/common/process.js';
 import { ExtUri } from '../../../base/common/resources.js';
 import { URI } from '../../../base/common/uri.js';

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Iterable } from '../../../../base/common/iterator.js';
-import { isLinux, isMacintosh, isWindows } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isMacintoshHost as isMacintosh, isWindows } from '../../../../base/common/platform.js';
 import { IConfigurationVariable, parseConfigurationVariable } from '../../../../platform/configuration/common/configurationVariables.js';
 import { ConfiguredInput } from './configurationResolver.js';
 

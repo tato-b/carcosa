@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isLinux } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../base/common/platform.js';
 import { parse } from '../../../../base/common/jsonc.js';
 import { IEnvironmentService } from '../../../../platform/environment/common/environment.js';
 import { IFileService } from '../../../../platform/files/common/files.js';

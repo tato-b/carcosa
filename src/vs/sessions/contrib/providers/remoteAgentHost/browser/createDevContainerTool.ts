@@ -10,7 +10,7 @@ import { CancellationError, isCancellationError } from '../../../../../base/comm
 import { createCommandUri, MarkdownString } from '../../../../../base/common/htmlContent.js';
 import { LRUCache } from '../../../../../base/common/map.js';
 import { Schemas } from '../../../../../base/common/network.js';
-import { isMacintosh } from '../../../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh } from '../../../../../base/common/platform.js';
 import { StopWatch } from '../../../../../base/common/stopwatch.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { localize } from '../../../../../nls.js';

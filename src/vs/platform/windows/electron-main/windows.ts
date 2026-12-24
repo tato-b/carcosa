@@ -7,7 +7,7 @@ import electron, { Display, Rectangle } from 'electron';
 import { Color } from '../../../base/common/color.js';
 import { Event } from '../../../base/common/event.js';
 import { join } from '../../../base/common/path.js';
-import { IProcessEnvironment, isLinux, isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { IProcessEnvironment, isLinuxHost, isMacintosh, isMacintoshHost, isWindows } from '../../../base/common/platform.js';
 import { URI } from '../../../base/common/uri.js';
 import { IAuxiliaryWindow } from '../../auxiliaryWindow/electron-main/auxiliaryWindow.js';
 import { IConfigurationService } from '../../configuration/common/configuration.js';
@@ -230,7 +230,7 @@ export function defaultBrowserWindowOptions(accessor: ServicesAccessor, windowSt
 		}
 	}
 
-	if (isLinux) {
+	if (isLinuxHost) {
 		options.icon = join(environmentMainService.appRoot, 'resources/linux/code.png'); // always on Linux
 	} else if (isWindows) {
 		if (!environmentMainService.isBuilt) {
@@ -238,17 +238,13 @@ export function defaultBrowserWindowOptions(accessor: ServicesAccessor, windowSt
 		}
 	}
 
-	if (isMacintosh) {
-		options.acceptFirstMouse = true; // enabled by default
-
-		if (windowSettings?.clickThroughInactive === false) {
-			options.acceptFirstMouse = false;
-		}
+	if (isMacintoshHost) {
+		options.acceptFirstMouse = true; // as on Linux, a click in a window without focus is a click
 	}
 
 	if (overrides?.disableFullscreen) {
 		options.fullscreen = false;
-	} else if (isMacintosh && !useNativeFullScreen(configurationService)) {
+	} else if (isMacintoshHost && !useNativeFullScreen(configurationService)) {
 		options.fullscreenable = false; // enables simple fullscreen mode
 	}
 
@@ -262,6 +258,9 @@ export function defaultBrowserWindowOptions(accessor: ServicesAccessor, windowSt
 		options.titleBarStyle = 'hidden';
 		if (!isMacintosh) {
 			options.frame = false;
+		}
+		if (isMacintoshHost) {
+			options.roundedCorners = false; // the shape comes from `decorateWindow`
 		}
 
 		if (useWindowControlsOverlay(configurationService)) {
@@ -291,7 +290,7 @@ export function defaultBrowserWindowOptions(accessor: ServicesAccessor, windowSt
 
 	if (overrides?.panel) {
 		options.fullscreenable = false;
-		if (isMacintosh) {
+		if (isMacintoshHost) {
 			options.type = 'panel';
 		} else {
 			options.skipTaskbar = true;

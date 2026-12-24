@@ -10,7 +10,7 @@ import { hash } from '../../../base/common/hash.js';
 import { mnemonicButtonLabel } from '../../../base/common/labels.js';
 import { Disposable, dispose, IDisposable, toDisposable } from '../../../base/common/lifecycle.js';
 import { normalizeNFC } from '../../../base/common/normalization.js';
-import { isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh, isWindows } from '../../../base/common/platform.js';
 import { Promises } from '../../../base/node/pfs.js';
 import { localize } from '../../../nls.js';
 import { INativeOpenDialogOptions } from '../common/dialogs.js';

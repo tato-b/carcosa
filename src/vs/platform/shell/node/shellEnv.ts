@@ -9,7 +9,7 @@ import { localize } from '../../../nls.js';
 import { CancellationToken, CancellationTokenSource } from '../../../base/common/cancellation.js';
 import { toErrorMessage } from '../../../base/common/errorMessage.js';
 import { CancellationError, isCancellationError } from '../../../base/common/errors.js';
-import { IProcessEnvironment, isWindows, OS } from '../../../base/common/platform.js';
+import { IProcessEnvironment, isWindows, hostOS as OS } from '../../../base/common/platform.js';
 import { generateUuid } from '../../../base/common/uuid.js';
 import { getSystemShell } from '../../../base/node/shell.js';
 import { NativeParsedArgs } from '../../environment/common/argv.js';

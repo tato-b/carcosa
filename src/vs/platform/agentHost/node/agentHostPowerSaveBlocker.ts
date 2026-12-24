@@ -9,7 +9,7 @@ import { promisify } from 'util';
 import { RunOnceScheduler } from '../../../base/common/async.js';
 import { Disposable, IDisposable, MutableDisposable, toDisposable } from '../../../base/common/lifecycle.js';
 import { join } from '../../../base/common/path.js';
-import { isLinux, isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isMacintoshHost as isMacintosh, isWindows } from '../../../base/common/platform.js';
 import { ILogService } from '../../log/common/log.js';
 
 const execFileAsync = promisify(execFile);

@@ -91,7 +91,7 @@ function init() {
 			return;
 		}
 
-		const isMac = navigator.platform.indexOf('Mac') >= 0;
+		const isMac = false; // the keys of Linux, also on macOS
 
 		// Alt+Key special character handling (Alt + Numpad keys on Windows/Linux, Alt + any key on Mac)
 		if (event.altKey && !event.ctrlKey && !event.metaKey) {

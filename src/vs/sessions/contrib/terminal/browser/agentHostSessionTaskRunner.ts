@@ -5,7 +5,7 @@
 
 import { localize } from '../../../../nls.js';
 import { Schemas } from '../../../../base/common/network.js';
-import { OperatingSystem, OS } from '../../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../../base/common/platform.js';
 import { timeout } from '../../../../base/common/async.js';
 import { IDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
 import { URI } from '../../../../base/common/uri.js';

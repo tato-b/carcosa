@@ -434,9 +434,9 @@ export class ExecutableDebugAdapter extends StreamDebugAdapter {
 			platformInfo = result.winx86 || result.win || result.windows;
 		} else if (platform.isWindows) {
 			platformInfo = result.win || result.windows;
-		} else if (platform.isMacintosh) {
+		} else if (platform.isMacintoshHost) {
 			platformInfo = result.osx;
-		} else if (platform.isLinux) {
+		} else if (platform.isLinuxHost) {
 			platformInfo = result.linux;
 		}
 		platformInfo = platformInfo || result;

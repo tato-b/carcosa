@@ -7,7 +7,7 @@ import { BrowserWindow, screen } from 'electron';
 import { release } from 'os';
 import { DeferredPromise } from '../../../base/common/async.js';
 import { Disposable, IDisposable, toDisposable } from '../../../base/common/lifecycle.js';
-import { isMacintosh } from '../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh } from '../../../base/common/platform.js';
 import { ILogService } from '../../log/common/log.js';
 import { IRectangle } from '../../window/common/window.js';
 

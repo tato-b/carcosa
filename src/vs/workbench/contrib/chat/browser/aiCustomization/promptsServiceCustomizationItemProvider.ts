@@ -6,7 +6,7 @@
 import { CancellationToken } from '../../../../../base/common/cancellation.js';
 import { Event } from '../../../../../base/common/event.js';
 import { ResourceMap, ResourceSet } from '../../../../../base/common/map.js';
-import { OS } from '../../../../../base/common/platform.js';
+import { hostOS as OS } from '../../../../../base/common/platform.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { basename, dirname, extname, isEqual, joinPath } from '../../../../../base/common/resources.js';
 import { localize } from '../../../../../nls.js';

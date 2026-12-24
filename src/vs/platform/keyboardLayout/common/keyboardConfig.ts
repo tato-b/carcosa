@@ -5,7 +5,7 @@
 
 import * as nls from '../../../nls.js';
 import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { OS, OperatingSystem } from '../../../base/common/platform.js';
+import { isLinuxHost, isMacintoshHost, isNative, OS, OperatingSystem } from '../../../base/common/platform.js';
 import { ConfigurationScope, Extensions as ConfigExtensions, IConfigurationNode, IConfigurationRegistry } from '../../configuration/common/configurationRegistry.js';
 import { Registry } from '../../registry/common/platform.js';
 import { WAYLAND_KEYMAP_SETTING_ID } from './keyboardLayoutService.js';
@@ -49,6 +49,32 @@ const keyboardConfiguration: IConfigurationNode = {
 			markdownDescription: nls.localize('mapAltGrToCtrlAlt', "Controls if the AltGraph+ modifier should be treated as Ctrl+Alt+."),
 			included: OS === OperatingSystem.Windows
 		},
+		'keyboard.commandKey': {
+			scope: ConfigurationScope.APPLICATION,
+			type: 'string',
+			enum: ['ctrl', 'super'],
+			enumDescriptions: [
+				nls.localize('commandKey.ctrl', "The Command key works like Ctrl."),
+				nls.localize('commandKey.super', "The Command key is the Super key.")
+			],
+			default: 'ctrl',
+			markdownDescription: nls.localize('commandKey', "Controls what the Command key does. The Ctrl key always works as Ctrl."),
+			included: isNative && isMacintoshHost
+		},
+		'keyboard.optionKey': {
+			scope: ConfigurationScope.APPLICATION,
+			type: 'string',
+			enum: ['both', 'left', 'right', 'none'],
+			enumDescriptions: [
+				nls.localize('optionKey.both', "Both Option keys work as Alt."),
+				nls.localize('optionKey.left', "The left Option key works as Alt, the right one types special characters."),
+				nls.localize('optionKey.right', "The right Option key works as Alt, the left one types special characters."),
+				nls.localize('optionKey.none', "Both Option keys type special characters.")
+			],
+			default: 'both',
+			markdownDescription: nls.localize('optionKey', "Controls which Option keys work as the Alt key."),
+			included: isNative && isMacintoshHost
+		},
 		[WAYLAND_KEYMAP_SETTING_ID]: {
 			scope: ConfigurationScope.APPLICATION,
 			type: 'boolean',
@@ -58,7 +84,7 @@ const keyboardConfiguration: IConfigurationNode = {
 				mode: 'startup'
 			},
 			markdownDescription: nls.localize('waylandKeymap', "Controls whether the keyboard layout is read from the Wayland compositor, when one is available, instead of from the X server. When the keymap has several layouts, the active one is told from the keys you press. Changes take effect after a restart."),
-			included: OS === OperatingSystem.Linux
+			included: isLinuxHost
 		}
 	}
 };

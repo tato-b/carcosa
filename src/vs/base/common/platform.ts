@@ -10,6 +10,8 @@ export const LANGUAGE_DEFAULT = 'en';
 let _isWindows = false;
 let _isMacintosh = false;
 let _isLinux = false;
+let _isMacintoshHost = false;
+let _isLinuxHost = false;
 let _isLinuxSnap = false;
 let _isChromeOS = false;
 let _isNative = false;
@@ -75,9 +77,10 @@ declare const navigator: INavigator;
 // Native environment
 if (typeof nodeProcess === 'object') {
 	_isWindows = (nodeProcess.platform === 'win32');
-	_isMacintosh = (nodeProcess.platform === 'darwin');
-	_isLinux = (nodeProcess.platform === 'linux');
-	_isLinuxSnap = _isLinux && !!nodeProcess.env['SNAP'] && !!nodeProcess.env['SNAP_REVISION'];
+	_isMacintoshHost = (nodeProcess.platform === 'darwin');
+	_isLinuxHost = (nodeProcess.platform === 'linux');
+	_isLinux = _isLinuxHost || _isMacintoshHost; // on macOS, behave like on Linux
+	_isLinuxSnap = _isLinuxHost && !!nodeProcess.env['SNAP'] && !!nodeProcess.env['SNAP_REVISION'];
 	_isElectron = isElectronProcess;
 	_isCI = !!nodeProcess.env['CI'] || !!nodeProcess.env['BUILD_ARTIFACTSTAGINGDIRECTORY'] || !!nodeProcess.env['GITHUB_WORKSPACE'];
 	_locale = LANGUAGE_DEFAULT;
@@ -104,6 +107,8 @@ else if (typeof navigator === 'object' && !isElectronRenderer) {
 	_isMacintosh = _userAgent.indexOf('Macintosh') >= 0;
 	_isIOS = (_userAgent.indexOf('Macintosh') >= 0 || _userAgent.indexOf('iPad') >= 0 || _userAgent.indexOf('iPhone') >= 0) && !!navigator.maxTouchPoints && navigator.maxTouchPoints > 0;
 	_isLinux = _userAgent.indexOf('Linux') >= 0;
+	_isMacintoshHost = _isMacintosh;
+	_isLinuxHost = _isLinux;
 	_isChromeOS = _userAgent.indexOf('CrOS') >= 0;
 	_isMobile = _userAgent?.indexOf('Mobi') >= 0;
 	_isWeb = true;
@@ -144,6 +149,17 @@ if (_isMacintosh) {
 	_platform = Platform.Linux;
 }
 
+/**
+ * Tuxedit is a Linux application that runs on macOS. `isMacintosh`, `isLinux`, `platform`
+ * and `OS` tell how the application looks and behaves: on a Mac they say Linux.
+ *
+ * What the operating system really is, is in `isMacintoshHost`, `isLinuxHost`, `hostPlatform`
+ * and `hostOS`. These are only for technical matters, such as file systems, processes, and what
+ * Electron can do. See tuxedit/docs/INVENTORY.md.
+ */
+export const isMacintoshHost = _isMacintoshHost;
+export const isLinuxHost = _isLinuxHost;
+
 export const isWindows = _isWindows;
 export const isMacintosh = _isMacintosh;
 export const isLinux = _isLinux;
@@ -162,6 +178,7 @@ export const isMobile = _isMobile;
  */
 export const isCI = _isCI;
 export const platform = _platform;
+export const hostPlatform = _isMacintoshHost ? Platform.Mac : _platform;
 export const userAgent = _userAgent;
 
 /**
@@ -264,6 +281,8 @@ export const enum OperatingSystem {
 	Linux = 3
 }
 export const OS = (_isMacintosh || _isIOS ? OperatingSystem.Macintosh : (_isWindows ? OperatingSystem.Windows : OperatingSystem.Linux));
+
+export const hostOS = _isMacintoshHost ? OperatingSystem.Macintosh : OS;
 
 let _isLittleEndian = true;
 let _isLittleEndianComputed = false;

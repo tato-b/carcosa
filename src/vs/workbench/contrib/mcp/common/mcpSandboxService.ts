@@ -8,7 +8,7 @@ import { untildify } from '../../../../base/common/labels.js';
 import { Disposable } from '../../../../base/common/lifecycle.js';
 import { FileAccess, Schemas } from '../../../../base/common/network.js';
 import { dirname, posix, win32 } from '../../../../base/common/path.js';
-import { OperatingSystem, OS } from '../../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../../base/common/platform.js';
 import { arch } from '../../../../base/common/process.js';
 import { URI } from '../../../../base/common/uri.js';
 import { generateUuid } from '../../../../base/common/uuid.js';

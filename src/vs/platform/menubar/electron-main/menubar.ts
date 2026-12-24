@@ -8,7 +8,7 @@ import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } f
 import { RunOnceScheduler } from '../../../base/common/async.js';
 import { CancellationToken } from '../../../base/common/cancellation.js';
 import { mnemonicMenuLabel } from '../../../base/common/labels.js';
-import { isMacintosh, language } from '../../../base/common/platform.js';
+import { isMacintosh, isMacintoshHost, language } from '../../../base/common/platform.js';
 import { URI } from '../../../base/common/uri.js';
 import * as nls from '../../../nls.js';
 import { IAuxiliaryWindowsMainService } from '../../auxiliaryWindow/electron-main/auxiliaryWindows.js';
@@ -269,6 +269,26 @@ export class Menubar extends Disposable {
 		const oldMenu = Menu.getApplicationMenu();
 		if (oldMenu) {
 			this.oldMenus.push(oldMenu);
+		}
+
+		// macOS always shows a menu bar for the active app. The real menus are in the window,
+		// so this has only what the system expects, and no keys that the window would miss.
+		if (isMacintoshHost) {
+			const applicationMenu = new Menu();
+			applicationMenu.append(new MenuItem({ label: nls.localize({ key: 'miNewWindow', comment: ['&& denotes a mnemonic'] }, "New &&Window").replace('&&', ''), click: () => this.windowsMainService.openEmptyWindow({ context: OpenContext.DOCK }) }));
+			applicationMenu.append(__separator__());
+			applicationMenu.append(new MenuItem({ label: nls.localize('miQuit', "Quit {0}", this.productService.nameLong), click: () => this.nativeHostMainService.quit(undefined) }));
+			const menubar = new Menu();
+			menubar.append(new MenuItem({ label: this.productService.nameShort, submenu: applicationMenu }));
+			this.doSetApplicationMenu(menubar);
+
+			if (!this.appMenuInstalled) {
+				this.appMenuInstalled = true;
+				const dockMenu = new Menu();
+				dockMenu.append(new MenuItem({ label: nls.localize({ key: 'miNewWindow', comment: ['&& denotes a mnemonic'] }, "New &&Window").replace('&&', ''), click: () => this.windowsMainService.openEmptyWindow({ context: OpenContext.DOCK }) }));
+				app.dock!.setMenu(dockMenu);
+			}
+			return;
 		}
 
 		// If we don't have a menu yet, set it to null to avoid the electron menu.

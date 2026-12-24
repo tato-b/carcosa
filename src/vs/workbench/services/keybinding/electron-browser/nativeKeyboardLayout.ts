@@ -7,7 +7,7 @@ import { Disposable } from '../../../../base/common/lifecycle.js';
 import { StandardKeyboardEvent } from '../../../../base/browser/keyboardEvent.js';
 import { IKeyboardLayoutInfo, IKeyboardLayoutService, IKeyboardMapping, ILinuxKeyboardLayoutInfo, IMacKeyboardLayoutInfo, IMacLinuxKeyboardMapping, IWindowsKeyboardLayoutInfo, IWindowsKeyboardMapping } from '../../../../platform/keyboardLayout/common/keyboardLayout.js';
 import { Emitter } from '../../../../base/common/event.js';
-import { OperatingSystem, OS } from '../../../../base/common/platform.js';
+import { isLinuxHost, isMacintoshHost, OperatingSystem, OS } from '../../../../base/common/platform.js';
 import { CachedKeyboardMapper, IKeyboardMapper } from '../../../../platform/keyboardLayout/common/keyboardMapper.js';
 import { WindowsKeyboardMapper } from '../common/windowsKeyboardMapper.js';
 import { FallbackKeyboardMapper } from '../common/fallbackKeyboardMapper.js';
@@ -53,7 +53,7 @@ export class KeyboardLayoutService extends Disposable implements IKeyboardLayout
 	}
 
 	private _reportWaylandKeymapDefault(): void {
-		if (OS === OperatingSystem.Linux) {
+		if (isLinuxHost) {
 			// Main reads a value in the user's settings itself, but only windows know the default an experiment assigns
 			this._nativeKeyboardLayoutService.setWaylandKeymapDefault(this._configurationService.inspect<boolean>(WAYLAND_KEYMAP_SETTING_ID).defaultValue !== false);
 		}
@@ -103,7 +103,7 @@ function createKeyboardMapper(layoutInfo: IKeyboardLayoutInfo | null, rawMapping
 		return new FallbackKeyboardMapper(mapAltGrToCtrlAlt, OS);
 	}
 
-	if (OS === OperatingSystem.Macintosh) {
+	if (isMacintoshHost) {
 		const kbInfo = <IMacKeyboardLayoutInfo>layoutInfo;
 		if (kbInfo.id === 'com.apple.keylayout.DVORAK-QWERTYCMD') {
 			// Use keyCode based dispatching for DVORAK - QWERTY ⌘
@@ -119,13 +119,13 @@ function isUSStandard(_kbInfo: IKeyboardLayoutInfo | null): boolean {
 		return false;
 	}
 
-	if (OS === OperatingSystem.Linux) {
+	if (isLinuxHost) {
 		const kbInfo = <ILinuxKeyboardLayoutInfo>_kbInfo;
 		const layouts = kbInfo.layout.split(/,/g);
 		return (layouts[kbInfo.group] === 'us');
 	}
 
-	if (OS === OperatingSystem.Macintosh) {
+	if (isMacintoshHost) {
 		const kbInfo = <IMacKeyboardLayoutInfo>_kbInfo;
 		return (kbInfo.id === 'com.apple.keylayout.US');
 	}

@@ -92,7 +92,7 @@ export function isMultilineCommand(command: string): boolean {
 }
 
 function shouldUseBracketedPasteMode(command: string): boolean {
-	return platform.isMacintosh || isMultilineCommand(command);
+	return platform.isMacintoshHost || isMultilineCommand(command);
 }
 
 function makeSentinelId(): string {

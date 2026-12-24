@@ -9,7 +9,7 @@ import { BROWSER_RESTRICTED_PORTS, findFreePortFaster } from '../../../base/node
 import { NodeSocket } from '../../../base/parts/ipc/node/ipc.net.js';
 
 import { Disposable } from '../../../base/common/lifecycle.js';
-import { OS } from '../../../base/common/platform.js';
+import { hostOS as OS } from '../../../base/common/platform.js';
 import { ISocket, PersistentProtocol, SocketCloseEventType } from '../../../base/parts/ipc/common/ipc.net.js';
 import { IConfigurationService } from '../../configuration/common/configuration.js';
 import { ILogService } from '../../log/common/log.js';

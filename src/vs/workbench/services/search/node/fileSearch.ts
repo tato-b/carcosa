@@ -237,7 +237,7 @@ export class FileWalker {
 
 	private async cmdTraversal(folderQuery: IFolderQuery, numThreads: number | undefined, onResult: (result: IRawFileMatch) => void, onMessage: (message: IProgressMessage) => void, cb: (err?: Error) => void, traversal: ITraversalOptions = {}): Promise<void> {
 		const rootFolder = folderQuery.folder.fsPath;
-		const isMac = platform.isMacintosh;
+		const isMac = platform.isMacintoshHost;
 		const { pathsToSkip, excludeExceptions, seenPaths } = traversal;
 
 		let leftover = '';

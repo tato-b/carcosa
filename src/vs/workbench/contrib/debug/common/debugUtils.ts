@@ -18,7 +18,7 @@ import { IRange, Range } from '../../../../editor/common/core/range.js';
 import { CancellationToken } from '../../../../base/common/cancellation.js';
 import { coalesce } from '../../../../base/common/arrays.js';
 import { ILanguageFeaturesService } from '../../../../editor/common/services/languageFeatures.js';
-import { OperatingSystem, OS } from '../../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../../base/common/platform.js';
 
 const _formatPIIRegexp = /{([^}]+)}/g;
 

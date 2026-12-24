@@ -6,7 +6,7 @@
 import { Event } from '../../../../../base/common/event.js';
 import { patternsEquals } from '../../../../../base/common/glob.js';
 import { BaseWatcher } from '../baseWatcher.js';
-import { isLinux } from '../../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../../base/common/platform.js';
 import { INonRecursiveWatchRequest, INonRecursiveWatcher, IRecursiveWatcherWithSubscribe } from '../../../common/watcher.js';
 import { NodeJSFileWatcherLibrary } from './nodejsWatcherLib.js';
 import { ThrottledWorker } from '../../../../../base/common/async.js';

@@ -297,7 +297,7 @@ export class LinuxExternalTerminalService extends ExternalTerminalService implem
 
 	public static async getDefaultTerminalLinuxReady(): Promise<string> {
 		if (!LinuxExternalTerminalService._DEFAULT_TERMINAL_LINUX_READY) {
-			if (!env.isLinux) {
+			if (!env.isLinuxHost) {
 				LinuxExternalTerminalService._DEFAULT_TERMINAL_LINUX_READY = Promise.resolve('xterm');
 			} else {
 				const isDebian = await pfs.Promises.exists('/etc/debian_version');

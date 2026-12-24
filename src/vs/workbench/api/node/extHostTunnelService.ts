@@ -9,7 +9,7 @@ import { VSBuffer } from '../../../base/common/buffer.js';
 import { Emitter } from '../../../base/common/event.js';
 import { DisposableStore } from '../../../base/common/lifecycle.js';
 import { MovingAverage } from '../../../base/common/numbers.js';
-import { isLinux } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../base/common/platform.js';
 import * as resources from '../../../base/common/resources.js';
 import { URI } from '../../../base/common/uri.js';
 import * as pfs from '../../../base/node/pfs.js';

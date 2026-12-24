@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Disposable } from '../../../base/common/lifecycle.js';
-import { isMacintosh } from '../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh } from '../../../base/common/platform.js';
 import { localize } from '../../../nls.js';
 import { IDialogMainService } from '../../dialogs/electron-main/dialogMainService.js';
 import { IWindowsMainService } from '../../windows/electron-main/windows.js';

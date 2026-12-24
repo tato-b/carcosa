@@ -9,7 +9,7 @@ import { userInfo } from 'os';
 import { distinct } from '../../../base/common/arrays.js';
 import { Codicon } from '../../../base/common/codicons.js';
 import { basename, delimiter, normalize, dirname, resolve, isAbsolute } from '../../../base/common/path.js';
-import { isLinux, isWindows } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isWindows } from '../../../base/common/platform.js';
 import { findExecutable } from '../../../base/node/processes.js';
 import { hasKey, isObject, isString } from '../../../base/common/types.js';
 import { URI } from '../../../base/common/uri.js';

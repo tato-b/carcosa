@@ -9,7 +9,7 @@ import { homedir, tmpdir } from 'os';
 import { startProfiling, ProfilingSession, Target } from '../../base/node/profiling.js';
 import { Event } from '../../base/common/event.js';
 import { isAbsolute, resolve, join, dirname } from '../../base/common/path.js';
-import { IProcessEnvironment, isMacintosh, isWindows } from '../../base/common/platform.js';
+import { IProcessEnvironment, isMacintoshHost as isMacintosh, isWindows } from '../../base/common/platform.js';
 import { randomPort } from '../../base/common/ports.js';
 import { whenDeleted, writeFileSync } from '../../base/node/pfs.js';
 import { findFreePort } from '../../base/node/ports.js';

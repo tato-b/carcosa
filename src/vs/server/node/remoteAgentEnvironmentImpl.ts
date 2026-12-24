@@ -122,7 +122,7 @@ export class RemoteAgentEnvironmentChannel implements IServerChannel {
 			workspaceStorageHome: this._environmentService.workspaceStorageHome,
 			localHistoryHome: this._environmentService.localHistoryHome,
 			userHome: this._environmentService.userHome,
-			os: platform.OS,
+			os: platform.hostOS,
 			arch: process.arch,
 			marks: performance.getMarks(),
 			useHostProxy: !!this._environmentService.args['use-host-proxy'],

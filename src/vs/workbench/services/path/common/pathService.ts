@@ -7,7 +7,7 @@ import { isValidBasename } from '../../../../base/common/extpath.js';
 import { IDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
 import { Schemas } from '../../../../base/common/network.js';
 import { IPath, win32, posix } from '../../../../base/common/path.js';
-import { OperatingSystem, OS } from '../../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../../base/common/platform.js';
 import { basename } from '../../../../base/common/resources.js';
 import { URI } from '../../../../base/common/uri.js';
 import { IPathService, type IResourcePathProvider } from '../../../../platform/path/common/pathService.js';

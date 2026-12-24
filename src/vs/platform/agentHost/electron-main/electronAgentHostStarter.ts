@@ -8,7 +8,7 @@ import { Disposable, DisposableMap, DisposableStore, toDisposable } from '../../
 import { Emitter } from '../../../base/common/event.js';
 import { toErrorMessage } from '../../../base/common/errorMessage.js';
 import { Iterable } from '../../../base/common/iterator.js';
-import { isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh, isWindows } from '../../../base/common/platform.js';
 import { app, BrowserWindow, IpcMainEvent, net, powerMonitor, systemPreferences, WebContents } from 'electron';
 import { validatedIpcMain } from '../../../base/parts/ipc/electron-main/ipcMain.js';
 import { Client as MessagePortClient } from '../../../base/parts/ipc/electron-main/ipc.mp.js';

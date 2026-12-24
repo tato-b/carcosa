@@ -354,7 +354,7 @@ export class AgentHostTerminalManager extends Disposable implements IAgentHostTe
 			env['DEBIAN_FRONTEND'] = 'noninteractive';
 		}
 		let shellArgs: string[] = [];
-		if (platform.isMacintosh) {
+		if (platform.isMacintoshHost) {
 			const shellName = pathParse(shell).name;
 			if (shellName.match(/(zsh|bash)/)) {
 				shellArgs = ['--login'];
@@ -956,7 +956,7 @@ export class AgentHostTerminalManager extends Disposable implements IAgentHostTe
 				this._logService.warn(`[TerminalManager] Configured defaultShell '${configured}' is not accessible, falling back to system shell: ${err instanceof Error ? err.message : String(err)}`);
 			}
 		}
-		return getSystemShell(platform.OS, process.env);
+		return getSystemShell(platform.hostOS, process.env);
 	}
 
 	/**

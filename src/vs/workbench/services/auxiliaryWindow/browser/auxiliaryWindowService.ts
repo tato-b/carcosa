@@ -14,7 +14,8 @@ import { Emitter, Event } from '../../../../base/common/event.js';
 import { MarkdownString } from '../../../../base/common/htmlContent.js';
 import { Disposable, DisposableStore, IDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
 import { mark } from '../../../../base/common/performance.js';
-import { isFirefox, isWeb } from '../../../../base/common/platform.js';
+import { applyLinuxDom } from '../../../../base/browser/linuxDom.js';
+import { isFirefox, isMacintoshHost, isWeb } from '../../../../base/common/platform.js';
 import Severity from '../../../../base/common/severity.js';
 import { localize } from '../../../../nls.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
@@ -432,6 +433,10 @@ export class BrowserAuxiliaryWindowService extends Disposable implements IAuxili
 				],
 				cancelButton: true
 			})).result;
+		}
+
+		if (auxiliaryWindow && isMacintoshHost && !isWeb) {
+			applyLinuxDom(auxiliaryWindow as Window & typeof globalThis);
 		}
 
 		return auxiliaryWindow?.window;

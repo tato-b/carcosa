@@ -40,7 +40,7 @@ import { IUpdateService, StateType } from '../../../../platform/update/common/up
 import { RawContextKey } from '../../../../platform/contextkey/common/contextkey.js';
 import { IKeybindingService } from '../../../../platform/keybinding/common/keybinding.js';
 import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { isMacintosh } from '../../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh } from '../../../../base/common/platform.js';
 import { IUserDataProfilesService } from '../../../../platform/userDataProfile/common/userDataProfile.js';
 import { IInstantiationService } from '../../../../platform/instantiation/common/instantiation.js';
 import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';

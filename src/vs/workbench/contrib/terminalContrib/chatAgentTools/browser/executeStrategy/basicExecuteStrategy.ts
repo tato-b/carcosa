@@ -17,7 +17,7 @@ import type { IMarker as IXtermMarker } from '@xterm/xterm';
 import { ITerminalInstance } from '../../../../terminal/browser/terminal.js';
 import { canClearPromptInputWithCtrlU, createAltBufferPromise, setupRecreatingStartMarker, stripCommandEchoAndPrompt } from './strategyHelpers.js';
 import { TerminalChatAgentToolsSettingId } from '../../common/terminalChatAgentToolsConfiguration.js';
-import { isMacintosh } from '../../../../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh } from '../../../../../../base/common/platform.js';
 import { isMultilineCommand } from '../runInTerminalHelpers.js';
 
 function isTerminalLaunchError(value: unknown): value is ITerminalLaunchError {

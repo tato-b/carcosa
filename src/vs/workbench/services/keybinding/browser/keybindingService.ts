@@ -21,7 +21,7 @@ import { Keybinding, KeyCodeChord, ResolvedKeybinding, ScanCodeChord } from '../
 import { IMMUTABLE_CODE_TO_KEY_CODE, KeyCode, KeyCodeUtils, KeyMod, ScanCode, ScanCodeUtils } from '../../../../base/common/keyCodes.js';
 import { combinedDisposable, Disposable, DisposableStore, IDisposable, toDisposable } from '../../../../base/common/lifecycle.js';
 import * as objects from '../../../../base/common/objects.js';
-import { isMacintosh, OperatingSystem, OS } from '../../../../base/common/platform.js';
+import { isMacintoshHost, OperatingSystem, OS } from '../../../../base/common/platform.js';
 import { dirname } from '../../../../base/common/resources.js';
 
 // platform
@@ -748,7 +748,7 @@ export class WorkbenchKeybindingService extends AbstractKeybindingService {
 				// NumLock is on or this is /, *, -, + on the numpad
 				return true;
 			}
-			if (isMacintosh && event.keyCode === otherMacNumpadMapping.get(code)) {
+			if (isMacintoshHost && event.keyCode === otherMacNumpadMapping.get(code)) {
 				// on macOS, the numpad keys can also map to keys 1 - 0.
 				return true;
 			}

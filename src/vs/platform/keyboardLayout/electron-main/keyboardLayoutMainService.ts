@@ -62,8 +62,8 @@ export class KeyboardLayoutMainService extends Disposable implements INativeKeyb
 
 		// native-keymap picks its backend on the first read and keeps it, also for the change listener.
 		// Only set the variable for that read, so that processes started later don't inherit it.
-		const waylandKeymap = platform.isLinux && this._isWaylandKeymapEnabled();
-		const forceX11 = platform.isLinux && !process.env['NATIVE_KEYMAP_BACKEND'] && !waylandKeymap;
+		const waylandKeymap = platform.isLinuxHost && this._isWaylandKeymapEnabled();
+		const forceX11 = platform.isLinuxHost && !process.env['NATIVE_KEYMAP_BACKEND'] && !waylandKeymap;
 		// Under Wayland, only the window knows which of several layouts is active: it tells from its key presses
 		this._readAllLayouts = waylandKeymap;
 		if (forceX11) {

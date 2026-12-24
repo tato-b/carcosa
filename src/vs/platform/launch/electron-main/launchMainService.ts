@@ -5,7 +5,7 @@
 
 import { app } from 'electron';
 import { coalesce } from '../../../base/common/arrays.js';
-import { IProcessEnvironment, isMacintosh } from '../../../base/common/platform.js';
+import { IProcessEnvironment, isMacintosh, isMacintoshHost } from '../../../base/common/platform.js';
 import { URI } from '../../../base/common/uri.js';
 import { whenDeleted } from '../../../base/node/pfs.js';
 import { IConfigurationService } from '../../configuration/common/configuration.js';
@@ -62,7 +62,7 @@ export class LaunchMainService implements ILaunchMainService {
 		// to open a new window from another instance, we ensure
 		// that the app has focus.
 		// A hidden instance running extension tests must never activate the app.
-		if (isMacintosh && !isHiddenWindowMode(this.environmentMainService)) {
+		if (isMacintoshHost && !isHiddenWindowMode(this.environmentMainService)) {
 			app.focus({ steal: true });
 		}
 

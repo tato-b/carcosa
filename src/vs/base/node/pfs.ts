@@ -10,7 +10,7 @@ import { ResourceQueue, timeout } from '../common/async.js';
 import { isEqualOrParent, isRootOrDriveLetter, randomPath } from '../common/extpath.js';
 import { normalizeNFC } from '../common/normalization.js';
 import { basename, dirname, join, normalize, resolve, sep } from '../common/path.js';
-import { isLinux, isMacintosh, isWindows } from '../common/platform.js';
+import { isLinuxHost as isLinux, isMacintoshHost as isMacintosh, isWindows } from '../common/platform.js';
 import { extUriBiasedIgnorePathCase } from '../common/resources.js';
 import { URI } from '../common/uri.js';
 import { CancellationToken } from '../common/cancellation.js';

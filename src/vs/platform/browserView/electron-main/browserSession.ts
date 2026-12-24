@@ -6,7 +6,7 @@
 import { session } from 'electron';
 import { createHash } from 'crypto';
 import { normalize } from '../../../base/common/path.js';
-import { isLinux } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../base/common/platform.js';
 import { joinPath } from '../../../base/common/resources.js';
 import { TernarySearchTree } from '../../../base/common/ternarySearchTree.js';
 import { Promises } from '../../../base/node/pfs.js';

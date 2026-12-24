@@ -51,6 +51,16 @@
 
 		perfMark('scriptStart');
 
+		// See src/vs/base/browser/linuxDom.ts
+		const linuxDomScript = onElectron && navigator.platform.startsWith('Mac') ? /* js */`
+					Object.defineProperty(Navigator.prototype, 'platform', { get: () => 'Linux x86_64', configurable: true });
+					(function() {
+						const ctrlKey = Object.getOwnPropertyDescriptor(MouseEvent.prototype, 'ctrlKey').get;
+						const metaKey = Object.getOwnPropertyDescriptor(MouseEvent.prototype, 'metaKey').get;
+						Object.defineProperty(MouseEvent.prototype, 'ctrlKey', { get() { return ctrlKey.call(this) || metaKey.call(this); }, configurable: true, enumerable: true });
+						Object.defineProperty(MouseEvent.prototype, 'metaKey', { get: () => false, configurable: true, enumerable: true });
+					})();` : '';
+
 		/**
 		 * Use polling to track focus of main webview and iframes within the webview
 		 *
@@ -226,7 +236,7 @@
 		 */
 		function getVsCodeApiScript(allowMultipleAPIAcquire, state) {
 			const encodedState = state ? encodeURIComponent(state) : undefined;
-			return /* js */`
+			return linuxDomScript + /* js */`
 					globalThis.acquireVsCodeApi = (function() {
 						const originalPostMessage = window.parent['${vscodePostMessageFuncName}'].bind(window.parent);
 						const doPostMessage = (channel, data, transfer) => {

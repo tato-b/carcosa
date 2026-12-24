@@ -5,7 +5,7 @@
 
 import { DeferredPromise } from '../../../../../../base/common/async.js';
 import { DisposableStore, MutableDisposable, toDisposable, type IDisposable } from '../../../../../../base/common/lifecycle.js';
-import { OperatingSystem, OS } from '../../../../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../../../../base/common/platform.js';
 import type { IMarker as IXtermMarker } from '@xterm/xterm';
 import { GeneralShellType } from '../../../../../../platform/terminal/common/terminal.js';
 import type { ITerminalInstance } from '../../../../terminal/browser/terminal.js';

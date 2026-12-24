@@ -10,7 +10,7 @@ import { isEqual, isEqualOrParent } from '../../../../../base/common/extpath.js'
 import { Disposable, DisposableStore, IDisposable, MutableDisposable, thenRegisterOrDispose, toDisposable } from '../../../../../base/common/lifecycle.js';
 import { normalizeNFC } from '../../../../../base/common/normalization.js';
 import { basename, dirname, isAbsolute, join } from '../../../../../base/common/path.js';
-import { isLinux, isMacintosh } from '../../../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isMacintoshHost as isMacintosh } from '../../../../../base/common/platform.js';
 import { joinPath } from '../../../../../base/common/resources.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { Promises } from '../../../../../base/node/pfs.js';

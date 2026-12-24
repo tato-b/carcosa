@@ -178,8 +178,8 @@ class RemoteExtensionHostAgentServer extends Disposable implements IServerAPI {
 			const requestOrigin = req.headers['origin'];
 			const responseHeaders = getRemoteResourceResponseHeaders(requestOrigin, origin => this._webEndpointOriginChecker.matches(origin));
 			if (this._environmentService.isBuilt) {
-				if (isEqualOrParent(filePath, this._environmentService.builtinExtensionsPath, !platform.isLinux)
-					|| isEqualOrParent(filePath, this._environmentService.extensionsPath, !platform.isLinux)
+				if (isEqualOrParent(filePath, this._environmentService.builtinExtensionsPath, !platform.isLinuxHost)
+					|| isEqualOrParent(filePath, this._environmentService.extensionsPath, !platform.isLinuxHost)
 				) {
 					responseHeaders['Cache-Control'] = 'public, max-age=31536000';
 				}
@@ -768,7 +768,7 @@ export async function createServer(address: string | net.AddressInfo | null, arg
 			readyTime: currentTime
 		});
 
-		if (platform.isLinux) {
+		if (platform.isLinuxHost) {
 			const logService = accessor.get(ILogService);
 			const releaseInfo = await getOSReleaseInfo(logService.error.bind(logService));
 			if (releaseInfo) {

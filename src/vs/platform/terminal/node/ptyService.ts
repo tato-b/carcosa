@@ -8,7 +8,7 @@ import { AutoOpenBarrier, ProcessTimeRunOnceScheduler, Promises, Queue, timeout 
 import { VSBuffer } from '../../../base/common/buffer.js';
 import { Emitter, Event } from '../../../base/common/event.js';
 import { Disposable, toDisposable } from '../../../base/common/lifecycle.js';
-import { IProcessEnvironment, isLinux, isWindows, OperatingSystem, OS } from '../../../base/common/platform.js';
+import { IProcessEnvironment, isLinuxHost as isLinux, isWindows, OperatingSystem, hostOS as OS } from '../../../base/common/platform.js';
 import { URI } from '../../../base/common/uri.js';
 import { getSystemShell } from '../../../base/node/shell.js';
 import { ILogService, LogLevel } from '../../log/common/log.js';

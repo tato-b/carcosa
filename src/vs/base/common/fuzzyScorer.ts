@@ -9,7 +9,7 @@ import { isPathSeparator } from './extpath.js';
 import { createMatches as createFuzzyMatches, fuzzyScore, IMatch, isUpper, matchesPrefix } from './filters.js';
 import { ARRAY_HASH_SEED, ConstantStringHash, doHash, numberHash, OBJECT_HASH_SEED, stringHash } from './hash.js';
 import { sep } from './path.js';
-import { isLinux, isWindows } from './platform.js';
+import { isLinuxHost as isLinux, isWindows } from './platform.js';
 import { equalsIgnoreCase } from './strings.js';
 
 //#region Fuzzy scorer

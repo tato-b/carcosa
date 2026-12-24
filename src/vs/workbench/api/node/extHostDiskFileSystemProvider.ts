@@ -9,7 +9,7 @@ import { Schemas } from '../../../base/common/network.js';
 import { ILogService } from '../../../platform/log/common/log.js';
 import { DiskFileSystemProvider } from '../../../platform/files/node/diskFileSystemProvider.js';
 import { FilePermission } from '../../../platform/files/common/files.js';
-import { isLinux } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../base/common/platform.js';
 
 export class ExtHostDiskFileSystemProvider {
 

@@ -12,7 +12,7 @@ import { Disposable, DisposableStore, IDisposable, MutableDisposable, toDisposab
 import { FileAccess, Schemas } from '../../../base/common/network.js';
 import { join } from '../../../base/common/path.js';
 import { getMarks, mark } from '../../../base/common/performance.js';
-import { isTahoeOrNewer, isLinux, isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { isTahoeOrNewer, isLinux, isLinuxHost, isMacintosh, isMacintoshHost, isWindows } from '../../../base/common/platform.js';
 import { URI } from '../../../base/common/uri.js';
 import { localize } from '../../../nls.js';
 import { release } from 'os';
@@ -35,6 +35,7 @@ import { toAssignmentContextTelemetry } from '../../telemetry/common/assignmentC
 import { ThemeIcon } from '../../../base/common/themables.js';
 import { IThemeMainService } from '../../theme/electron-main/themeMainService.js';
 import { getMenuBarVisibility, IFolderToOpen, INativeWindowConfiguration, IWindowSettings, IWorkspaceToOpen, MenuBarVisibility, hasNativeTitlebar, useNativeFullScreen, DEFAULT_CUSTOM_TITLEBAR_HEIGHT, TitlebarStyle, MenuSettings, getMacOSWindowControlsPosition } from '../../window/common/window.js';
+import { decorateWindow, isDarkColor } from './linuxlike.js';
 import { defaultBrowserWindowOptions, getAllWindowsExcludingOffscreen, isHiddenWindowMode, IWindowsMainService, OpenContext, WindowStateValidator } from './windows.js';
 import { ISingleFolderWorkspaceIdentifier, IWorkspaceIdentifier, isSingleFolderWorkspaceIdentifier, isWorkspaceIdentifier, toWorkspaceIdentifier } from '../../workspace/common/workspace.js';
 import { IWorkspacesManagementMainService } from '../../workspaces/electron-main/workspacesManagementMainService.js';
@@ -142,7 +143,7 @@ class DockBadgeManager {
 		if (total > 0) {
 			electron.app.setBadgeCount(total);
 		} else if (this.attention.size > 0) {
-			electron.app.setBadgeCount(isLinux ? 1 /* only numbers supported */ : undefined /* generic dot */);
+			electron.app.setBadgeCount(isLinuxHost ? 1 /* only numbers supported */ : undefined /* generic dot */);
 		} else {
 			electron.app.setBadgeCount(0);
 		}
@@ -191,6 +192,7 @@ export abstract class BaseWindow extends Disposable implements IBaseWindow {
 	protected maximized = false;
 
 	private hasWindowControlOverlay = false;
+	private decorated = false;
 
 	protected _win: electron.BrowserWindow | null = null;
 	get win() { return this._win; }
@@ -237,6 +239,12 @@ export abstract class BaseWindow extends Disposable implements IBaseWindow {
 		this._register(Event.fromNodeEventEmitter(this._win, 'enter-full-screen')(() => this._onDidEnterFullScreen.fire()));
 		this._register(Event.fromNodeEventEmitter(this._win, 'leave-full-screen')(() => this._onDidLeaveFullScreen.fire()));
 		this._register(Event.fromNodeEventEmitter(this._win, 'always-on-top-changed', (_, alwaysOnTop) => alwaysOnTop)(alwaysOnTop => this._onDidChangeAlwaysOnTop.fire(alwaysOnTop)));
+
+		// Corners and shadow
+		if (isMacintoshHost && options?.titleBarStyle === 'hidden' && !options.transparent && options.hasShadow !== false) {
+			this.decorated = true;
+			decorateWindow(win, { dark: isDarkColor(options.backgroundColor) });
+		}
 
 		// Sheet Offsets
 		const useCustomTitleStyle = !hasNativeTitlebar(this.configurationService, options?.titleBarStyle === 'hidden' ? TitlebarStyle.CUSTOM : undefined /* unknown */);
@@ -341,7 +349,7 @@ export abstract class BaseWindow extends Disposable implements IBaseWindow {
 
 		const windowSettings = this.configurationService.getValue<IWindowSettings | undefined>('window');
 		const useNativeTabs = isMacintosh && windowSettings?.nativeTabs === true;
-		if ((isMacintosh || isWindows) && hasMultipleDisplays && (!useNativeTabs || getAllWindowsExcludingOffscreen().length === 1)) {
+		if ((isMacintoshHost || isWindows) && hasMultipleDisplays && (!useNativeTabs || getAllWindowsExcludingOffscreen().length === 1)) {
 			if ([state.width, state.height, state.x, state.y].every(value => typeof value === 'number')) {
 				this._win?.setBounds({
 					width: state.width,
@@ -465,7 +473,7 @@ export abstract class BaseWindow extends Disposable implements IBaseWindow {
 				break;
 
 			case FocusMode.Force:
-				if (isMacintosh) {
+				if (isMacintoshHost) {
 					if (electron.app.isHidden()) {
 						// Show first: a hidden app ignores window focus and re-focuses its last active window when un-hidden
 						this.win?.show();
@@ -495,8 +503,6 @@ export abstract class BaseWindow extends Disposable implements IBaseWindow {
 					win.flashFrame(false);
 				}
 			}));
-		} else if (isMacintosh) {
-			electron.app.dock?.bounce('informational');
 		}
 	}
 
@@ -713,10 +719,34 @@ export abstract class BaseWindow extends Disposable implements IBaseWindow {
 		win?.setFullScreen(fullscreen);
 	}
 
+	private maximizedBeforeFullScreen = false;
+
 	private setSimpleFullScreen(fullscreen: boolean): void {
 		const win = this.win;
 		if (win?.isFullScreen()) {
 			this.doSetNativeFullScreen(false, false);
+		}
+
+		if (isMacintoshHost && win && fullscreen !== win.isSimpleFullScreen()) {
+			// Electron forgets that the window was maximized, and has no events for this kind of full screen
+			if (fullscreen) {
+				this.maximizedBeforeFullScreen = win.isMaximized();
+				if (this.decorated) {
+					decorateWindow(win, { fullscreen });
+				}
+			}
+			win.setSimpleFullScreen(fullscreen);
+			if (!fullscreen) {
+				if (this.decorated) {
+					decorateWindow(win, { fullscreen });
+				}
+				if (this.maximizedBeforeFullScreen) {
+					win.maximize();
+				}
+			}
+			(fullscreen ? this._onDidEnterFullScreen : this._onDidLeaveFullScreen).fire();
+			win.webContents.focus();
+			return;
 		}
 
 		win?.setSimpleFullScreen(fullscreen);

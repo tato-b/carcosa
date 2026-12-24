@@ -7,7 +7,7 @@ import { posix as pathPosix, win32 as pathWin32 } from '../../../base/common/pat
 import * as platform from '../../../base/common/platform.js';
 
 export function isZsh(shell: string): boolean {
-	if (platform.OS === platform.OperatingSystem.Windows) {
+	if (platform.hostOS === platform.OperatingSystem.Windows) {
 		return /^zsh(?:\.exe)?$/i.test(pathWin32.basename(shell));
 	}
 	return /^zsh$/.test(pathPosix.basename(shell));

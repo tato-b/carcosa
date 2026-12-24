@@ -107,7 +107,7 @@ export class AuxiliaryWindow extends BaseWindow implements IAuxiliaryWindow {
 				window.setMinimumSize(1, 1);
 
 				// Hide macOS traffic light buttons
-				if (isMacintosh) {
+				if (isMacintosh) { // no such buttons, see `defaultBrowserWindowOptions`
 					window.setWindowButtonVisibility(false);
 				}
 			}

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isWeb, OperatingSystem, OS } from '../../../../../base/common/platform.js';
+import { isWeb, OperatingSystem, hostOS as OS } from '../../../../../base/common/platform.js';
 import { localize } from '../../../../../nls.js';
 import { ConfigurationTarget, IConfigurationService, isConfigured } from '../../../../../platform/configuration/common/configuration.js';
 import { IDialogService } from '../../../../../platform/dialogs/common/dialogs.js';

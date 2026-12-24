@@ -7,7 +7,7 @@ import { CancellationError, isCancellationError } from '../../../base/common/err
 import { Disposable } from '../../../base/common/lifecycle.js';
 import { Schemas } from '../../../base/common/network.js';
 import { isAbsolute } from '../../../base/common/path.js';
-import { OperatingSystem, OS } from '../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../base/common/platform.js';
 import { URI, uriToFsPath } from '../../../base/common/uri.js';
 import { generateUuid } from '../../../base/common/uuid.js';
 import { hasKey } from '../../../base/common/types.js';

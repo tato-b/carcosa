@@ -15,7 +15,7 @@ import { ILifecycleService } from '../../lifecycle/common/lifecycle.js';
 import { IRemoteAuthorityResolverService } from '../../../../platform/remote/common/remoteAuthorityResolver.js';
 import { IInstantiationService } from '../../../../platform/instantiation/common/instantiation.js';
 import { INativeWorkbenchEnvironmentService } from '../../environment/electron-browser/environmentService.js';
-import { OS } from '../../../../base/common/platform.js';
+import { hostOS as OS } from '../../../../base/common/platform.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 
 class SharedProcessTunnel extends Disposable implements RemoteTunnel {

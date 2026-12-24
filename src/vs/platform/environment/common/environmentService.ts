@@ -7,7 +7,7 @@ import { toLocalISOString } from '../../../base/common/date.js';
 import { memoize } from '../../../base/common/decorators.js';
 import { FileAccess, Schemas } from '../../../base/common/network.js';
 import { dirname, join, normalize, posix, resolve, win32 } from '../../../base/common/path.js';
-import { OS, OperatingSystem } from '../../../base/common/platform.js';
+import { hostOS as OS, OperatingSystem } from '../../../base/common/platform.js';
 import { env } from '../../../base/common/process.js';
 import { joinPath } from '../../../base/common/resources.js';
 import { URI } from '../../../base/common/uri.js';

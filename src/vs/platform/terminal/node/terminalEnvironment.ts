@@ -6,7 +6,7 @@
 import * as os from 'os';
 import { FileAccess } from '../../../base/common/network.js';
 import * as path from '../../../base/common/path.js';
-import { IProcessEnvironment, isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { IProcessEnvironment, isMacintoshHost as isMacintosh, isWindows } from '../../../base/common/platform.js';
 import * as process from '../../../base/common/process.js';
 import { format } from '../../../base/common/strings.js';
 import { ILogService } from '../../log/common/log.js';

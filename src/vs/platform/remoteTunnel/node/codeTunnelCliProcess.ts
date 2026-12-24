@@ -5,7 +5,7 @@
 
 import { CancelablePromise, createCancelablePromise } from '../../../base/common/async.js';
 import { dirname, join } from '../../../base/common/path.js';
-import { isMacintosh, isWindows } from '../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh, isWindows } from '../../../base/common/platform.js';
 import { StreamSplitter } from '../../../base/node/nodeStreams.js';
 import { ChildProcess, spawn, SpawnOptions, StdioOptions } from 'child_process';
 import { homedir } from 'os';

@@ -30,7 +30,7 @@ export function detectLibcSync(): LibcFamily | undefined {
 	if (_cacheValid) {
 		return _cached;
 	}
-	if (Platform.isLinux) {
+	if (Platform.isLinuxHost) {
 		_cached = familySync() === MUSL ? 'musl' : 'glibc';
 	} else {
 		_cached = undefined;

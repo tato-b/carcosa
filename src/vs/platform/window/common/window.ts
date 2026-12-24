@@ -7,7 +7,7 @@ import { VSBuffer } from '../../../base/common/buffer.js';
 import { IStringDictionary } from '../../../base/common/collections.js';
 import { AGENTS_AUTHORITY } from '../../../base/common/network.js';
 import { PerformanceMark } from '../../../base/common/performance.js';
-import { isMacintosh, isNative, isTahoeOrNewer, isWeb } from '../../../base/common/platform.js';
+import { isMacintosh, isMacintoshHost, isNative, isTahoeOrNewer, isWeb } from '../../../base/common/platform.js';
 import { URI, UriComponents, UriDto } from '../../../base/common/uri.js';
 import { ISandboxConfiguration } from '../../../base/parts/sandbox/common/sandboxTypes.js';
 import { IConfigurationService } from '../../configuration/common/configuration.js';
@@ -433,8 +433,8 @@ export function hasNativeTitlebar(configurationService: IConfigurationService, t
 }
 
 export function getTitleBarStyle(configurationService: IConfigurationService): TitlebarStyle {
-	if (isWeb) {
-		return TitlebarStyle.CUSTOM;
+	if (isWeb || isMacintoshHost) {
+		return TitlebarStyle.CUSTOM; // the native one of macOS has the traffic lights
 	}
 
 	const configuration = configurationService.getValue<IWindowSettings | undefined>('window');
@@ -466,6 +466,10 @@ export function getWindowControlsStyle(configurationService: IConfigurationServi
 	const style = configurationService.getValue<WindowControlsStyle>('window.controlsStyle');
 	if (style === WindowControlsStyle.CUSTOM || style === WindowControlsStyle.HIDDEN) {
 		return style;
+	}
+
+	if (isMacintoshHost) {
+		return WindowControlsStyle.CUSTOM; // Electron can only draw the ones of Linux on Linux
 	}
 
 	return WindowControlsStyle.NATIVE; // default to native on all OS
@@ -500,6 +504,10 @@ export function useWindowControlsOverlay(configurationService: IConfigurationSer
 }
 
 export function useNativeFullScreen(configurationService: IConfigurationService): boolean {
+	if (isMacintoshHost) {
+		return false; // no separate Space for a window
+	}
+
 	const windowConfig = configurationService.getValue<IWindowSettings | undefined>('window');
 	if (!windowConfig || typeof windowConfig.nativeFullScreen !== 'boolean') {
 		return true; // default

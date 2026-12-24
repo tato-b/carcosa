@@ -1291,7 +1291,7 @@ class CommandsTableRenderer extends Disposable implements IExtensionFeatureTable
 		switch (platform) {
 			case 'win32': key = rawKeyBinding.win; break;
 			case 'linux': key = rawKeyBinding.linux; break;
-			case 'darwin': key = rawKeyBinding.mac; break;
+			case 'darwin': key = rawKeyBinding.linux; break; // the keys of Linux, also on macOS
 		}
 
 		return this._keybindingService.resolveUserBinding(key ?? rawKeyBinding.key)[0];

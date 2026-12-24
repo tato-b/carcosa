@@ -5,7 +5,7 @@
 
 import { execFile } from 'child_process';
 import { readFile } from 'fs/promises';
-import { isLinux } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../base/common/platform.js';
 import { getOSReleaseInfo } from '../../../base/node/osReleaseInfo.js';
 import { findExecutable } from '../../../base/node/processes.js';
 import { ISandboxDependencyStatus, ISandboxHelperService } from '../common/sandboxHelperService.js';

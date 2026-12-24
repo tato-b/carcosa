@@ -6,7 +6,7 @@
 import { IWorkbenchContribution, WorkbenchPhase, registerWorkbenchContribution2 } from '../../../common/contributions.js';
 import { Registry } from '../../../../platform/registry/common/platform.js';
 import { ILabelService, ResourceLabelFormatting } from '../../../../platform/label/common/label.js';
-import { OperatingSystem, isWeb, OS } from '../../../../base/common/platform.js';
+import { OperatingSystem, isWeb, hostOS as OS } from '../../../../base/common/platform.js';
 import { Schemas } from '../../../../base/common/network.js';
 import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
 import { ILoggerService } from '../../../../platform/log/common/log.js';

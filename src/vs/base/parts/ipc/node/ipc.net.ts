@@ -14,7 +14,7 @@ import { onUnexpectedError } from '../../../common/errors.js';
 import { Emitter, Event } from '../../../common/event.js';
 import { Disposable, IDisposable } from '../../../common/lifecycle.js';
 import { join } from '../../../common/path.js';
-import { Platform, platform } from '../../../common/platform.js';
+import { Platform, hostPlatform } from '../../../common/platform.js';
 import { generateUuid } from '../../../common/uuid.js';
 import { ClientConnectionEvent, IPCServer } from '../common/ipc.js';
 import { Client, ISocket, Protocol, SocketCloseEvent, SocketCloseEventType, SocketDiagnostics, SocketDiagnosticsEventType } from '../common/ipc.net.js';
@@ -759,7 +759,7 @@ export function createRandomIPCHandle(): string {
 	// truncated. The suffix only needs to be unique, so trim it (while keeping enough
 	// entropy) to make the path fit within the limit.
 	// See https://github.com/nodejs/node/commit/75884678d7e7ef228c8f8f82b4c085258c70a823
-	const limit = safeIpcPathLengths[platform];
+	const limit = safeIpcPathLengths[hostPlatform];
 	let suffix = randomSuffix;
 	if (typeof limit === 'number') {
 		const available = Math.max(0, (limit - 1) - join(basePath, `vscode-ipc-.sock`).length);
@@ -802,7 +802,7 @@ export function createStaticIPCHandle(directoryPath: string, type: string, versi
 }
 
 function validateIPCHandleLength(handle: string): void {
-	const limit = safeIpcPathLengths[platform];
+	const limit = safeIpcPathLengths[hostPlatform];
 	if (typeof limit === 'number' && handle.length > limit) {
 		// https://nodejs.org/api/net.html#net_identifying_paths_for_ipc_connections
 		console.warn(`WARNING: IPC handle "${handle}" is longer than ${limit} chars, try a shorter --user-data-dir`);

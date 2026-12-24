@@ -18,7 +18,7 @@ import { FileEditorInput } from './editors/fileEditorInput.js';
 import { BinaryFileEditor } from './editors/binaryFileEditor.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import { SyncDescriptor } from '../../../../platform/instantiation/common/descriptors.js';
-import { isNative, isWeb, isWindows } from '../../../../base/common/platform.js';
+import { isMacintoshHost, isNative, isWeb, isWindows } from '../../../../base/common/platform.js';
 import { ExplorerViewletViewsContribution } from './explorerViewlet.js';
 import { IEditorPaneRegistry, EditorPaneDescriptor } from '../../../browser/editor.js';
 import { ILabelService } from '../../../../platform/label/common/label.js';
@@ -397,7 +397,7 @@ configurationRegistry.registerConfiguration({
 		'files.simpleDialog.enable': {
 			'type': 'boolean',
 			'description': nls.localize('files.simpleDialog.enable', "Enables the simple file dialog for opening and saving files and folders. The simple file dialog replaces the system file dialog when enabled."),
-			'default': false
+			'default': isNative && isMacintoshHost // the system file dialog is the one of macOS
 		},
 		'files.simpleDialog.selectInitialPath': {
 			'type': 'string',

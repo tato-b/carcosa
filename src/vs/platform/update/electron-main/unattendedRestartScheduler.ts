@@ -9,7 +9,7 @@ import { raceTimeout, RunOnceScheduler } from '../../../base/common/async.js';
 import { CancellationTokenSource } from '../../../base/common/cancellation.js';
 import { Event } from '../../../base/common/event.js';
 import { Disposable, IDisposable, MutableDisposable } from '../../../base/common/lifecycle.js';
-import { IProcessEnvironment, OperatingSystem, OS } from '../../../base/common/platform.js';
+import { IProcessEnvironment, OperatingSystem, hostOS as OS } from '../../../base/common/platform.js';
 import { IConfigurationService } from '../../configuration/common/configuration.js';
 import { IAuxiliaryWindowsMainService } from '../../auxiliaryWindow/electron-main/auxiliaryWindows.js';
 import { IDialogMainService } from '../../dialogs/electron-main/dialogMainService.js';

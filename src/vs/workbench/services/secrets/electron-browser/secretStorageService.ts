@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { createSingleCallFunction } from '../../../../base/common/functional.js';
-import { isLinux } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../base/common/platform.js';
 import Severity from '../../../../base/common/severity.js';
 import { localize } from '../../../../nls.js';
 import { IDialogService } from '../../../../platform/dialogs/common/dialogs.js';

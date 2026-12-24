@@ -9,7 +9,7 @@ import { CharCode } from './charCode.js';
 import { isEqualOrParent } from './extpath.js';
 import { LRUCache } from './map.js';
 import { basename, extname, isAbsolute, posix, sep } from './path.js';
-import { isLinux } from './platform.js';
+import { isLinuxHost as isLinux } from './platform.js';
 import { endsWithIgnoreCase, equalsIgnoreCase, escapeRegExpCharacters, isLowerAsciiLetter, ltrim, rtrim } from './strings.js';
 
 export interface IRelativePattern {

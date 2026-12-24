@@ -237,7 +237,7 @@ export class RemoteTerminalChannel extends Disposable implements IServerChannel<
 		const initialCwd = await terminalEnvironment.getCwd(shellLaunchConfig, os.homedir(), variableResolver, activeWorkspaceFolder?.uri, args.configuration['terminal.integrated.cwd'], this._logService);
 		shellLaunchConfig.cwd = initialCwd;
 
-		const envPlatformKey = platform.isWindows ? 'terminal.integrated.env.windows' : (platform.isMacintosh ? 'terminal.integrated.env.osx' : 'terminal.integrated.env.linux');
+		const envPlatformKey = platform.isWindows ? 'terminal.integrated.env.windows' : (platform.isMacintoshHost ? 'terminal.integrated.env.osx' : 'terminal.integrated.env.linux');
 		const envFromConfig = args.configuration[envPlatformKey];
 		const env = await terminalEnvironment.createTerminalEnvironment(
 			shellLaunchConfig,

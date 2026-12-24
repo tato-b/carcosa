@@ -13,7 +13,7 @@ import { Event } from '../../../base/common/event.js';
 import { isEqual } from '../../../base/common/extpath.js';
 import { DisposableMap, DisposableStore, IDisposable, toDisposable } from '../../../base/common/lifecycle.js';
 import { basename, dirname, join } from '../../../base/common/path.js';
-import { isLinux, isWindows } from '../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isWindows } from '../../../base/common/platform.js';
 import { extUriBiasedIgnorePathCase, joinPath, basename as resourcesBasename, dirname as resourcesDirname } from '../../../base/common/resources.js';
 import { newWriteableStream, ReadableStreamEvents } from '../../../base/common/stream.js';
 import { URI } from '../../../base/common/uri.js';

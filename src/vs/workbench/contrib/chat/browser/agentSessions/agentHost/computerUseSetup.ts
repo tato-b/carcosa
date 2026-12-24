@@ -10,7 +10,7 @@ import { isCancellationError } from '../../../../../../base/common/errors.js';
 import { Event, Relay } from '../../../../../../base/common/event.js';
 import { Disposable, MutableDisposable, toDisposable, type IDisposable } from '../../../../../../base/common/lifecycle.js';
 import { autorun, IObservable, observableFromEventOpts, waitForState } from '../../../../../../base/common/observable.js';
-import { isMacintosh, isNative } from '../../../../../../base/common/platform.js';
+import { isMacintoshHost as isMacintosh, isNative } from '../../../../../../base/common/platform.js';
 import { generateUuid } from '../../../../../../base/common/uuid.js';
 import { localize, localize2 } from '../../../../../../nls.js';
 import { Action2 } from '../../../../../../platform/actions/common/actions.js';

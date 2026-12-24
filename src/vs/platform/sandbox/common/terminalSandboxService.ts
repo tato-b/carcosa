@@ -6,7 +6,7 @@
 import { CancellationToken } from '../../../base/common/cancellation.js';
 import { Event } from '../../../base/common/event.js';
 import { URI } from '../../../base/common/uri.js';
-import { OperatingSystem, OS } from '../../../base/common/platform.js';
+import { OperatingSystem, hostOS as OS } from '../../../base/common/platform.js';
 import { createDecorator } from '../../instantiation/common/instantiation.js';
 import { TerminalCapability } from '../../terminal/common/capabilities/capabilities.js';
 
