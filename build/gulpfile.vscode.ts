@@ -354,10 +354,12 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
 			const shortcut = gulp.src('resources/darwin/bin/code.sh')
 				.pipe(replace('@@APPNAME@@', product.applicationName))
 				.pipe(replace('@@NAME@@', product.nameShort))
-				.pipe(rename('bin/code'));
+				.pipe(rename('bin/' + product.applicationName));
 			const policyDest = gulp.src('.build/policies/darwin/**', { base: '.build/policies/darwin' })
 				.pipe(rename(f => f.dirname = `policies/${f.dirname}`));
-			all = merge(all, shortcut, policyDest);
+			const fonts = gulp.src('resources/fonts/**', { base: '.' });
+			const linuxLike = gulp.src('.build/tuxedit/linuxlike.node', { base: '.build/tuxedit' }); // made by tuxedit/native/build.sh
+			all = merge(all, shortcut, policyDest, fonts, linuxLike);
 		}
 
 		const electronConfig = {
@@ -584,7 +586,7 @@ BUILD_TARGETS.forEach(buildTarget => {
 
 	const [vscode, vscodeMin] = ['', 'min'].map(minified => {
 		const sourceFolderName = `out-vscode${dashed(minified)}`;
-		const destinationFolderName = `VSCode${dashed(platform)}${dashed(arch)}`;
+		const destinationFolderName = path.join(path.basename(root), '.build', `${product.nameShort}${dashed(platform)}${dashed(arch)}`);
 
 		const packageTasks: task.Task[] = [
 			compileNativeExtensionsBuildTask,

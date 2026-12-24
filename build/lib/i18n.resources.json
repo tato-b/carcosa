@@ -263,6 +263,10 @@
 			"project": "vscode-workbench"
 		},
 		{
+			"name": "vs/workbench/contrib/gnomeStyle",
+			"project": "vscode-workbench"
+		},
+		{
 			"name": "vs/workbench/contrib/modernUI",
 			"project": "vscode-workbench"
 		},

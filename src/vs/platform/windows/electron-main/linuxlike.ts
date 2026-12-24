@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import electron from 'electron';
-import { existsSync } from 'fs';
 import { createRequire } from 'module';
 import { Color } from '../../../base/common/color.js';
 import { join } from '../../../base/common/path.js';
@@ -52,12 +51,9 @@ export function initializeLinuxLike(appRoot: string, configurationService: IConf
 	electron.systemPreferences.setUserDefault('AppleShowScrollBars', 'string', 'Always');
 	electron.systemPreferences.setUserDefault('AppleActionOnDoubleClick', 'string', 'Maximize'); // on the title bar
 
-	const path = [join(appRoot, 'linuxlike.node'), join(appRoot, '.build', 'tuxedit', 'linuxlike.node')].find(candidate => existsSync(candidate));
+	const require = createRequire(import.meta.url);
 	try {
-		if (!path) {
-			throw new Error('linuxlike.node not found');
-		}
-		nativeModule = createRequire(import.meta.url)(path) as ILinuxLikeModule;
+		nativeModule = require(process.env['VSCODE_DEV'] ? join(appRoot, '.build', 'tuxedit', 'linuxlike.node') : join(appRoot, 'linuxlike.node'));
 	} catch (error) {
 		logService.error('[linuxlike] windows and keys are not like on Linux', error);
 		return;

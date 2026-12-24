@@ -137,6 +137,19 @@ export default [
 			]
 		},
 	},
+	// Files that this fork adds have a header of their own
+	{
+		files: [
+			'src/vs/base/browser/linux*.ts',
+			'src/vs/platform/windows/electron-main/linuxlike.ts',
+			'src/vs/workbench/contrib/codeEditor/electron-browser/primarySelection.ts',
+			'src/vs/workbench/contrib/gnomeStyle/**/*.ts',
+			'src/vs/workbench/services/layout/browser/gnomeStyle.ts',
+		],
+		rules: {
+			'header/header': 'off',
+		},
+	},
 	{
 		files: [
 			'src/vs/workbench/**/*.ts',

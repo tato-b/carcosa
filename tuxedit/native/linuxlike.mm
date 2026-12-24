@@ -62,7 +62,7 @@ template <typename F> static F replaceMethod(Class cls, SEL selector, F replacem
 
 // macOS knows about its own menu bar and Dock only. People who use a panel of another
 // app tell the window manager Rectangle how much space that needs, so take the same.
-static NSRect workAreaOf(NSScreen* screen) {
+static NSRect computeWorkAreaOf(NSScreen* screen) {
 	NSRect area = screen.visibleFrame;
 	static NSString* const rectangle = @"com.knollsoft.Rectangle";
 	if (![NSWorkspace.sharedWorkspace URLForApplicationWithBundleIdentifier:rectangle]) {
@@ -93,6 +93,23 @@ static NSRect workAreaOf(NSScreen* screen) {
 	const NSRect result = NSMakeRect(NSMinX(area) + left, NSMinY(area) + bottom, NSWidth(area) - left - right, NSHeight(area) - top - bottom);
 	// Nonsense in the settings must not make windows unusable
 	return NSWidth(result) >= NSWidth(area) / 4 && NSHeight(result) >= NSHeight(area) / 4 ? result : area;
+}
+
+// Windows ask while they move, and the settings are slow to read
+static NSRect workAreaOf(NSScreen* screen) {
+	static NSMutableDictionary<NSString*, NSValue*>* areas = [NSMutableDictionary new];
+	static CFAbsoluteTime expires = 0;
+	const CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+	if (now > expires) {
+		[areas removeAllObjects];
+		expires = now + 5;
+	}
+	NSString* key = [NSStringFromRect(screen.frame) stringByAppendingString:NSStringFromRect(screen.visibleFrame)];
+	NSValue* area = areas[key];
+	if (!area) {
+		area = areas[key] = [NSValue valueWithRect:computeWorkAreaOf(screen)];
+	}
+	return area.rectValue;
 }
 
 #pragma mark - Corners and shadow
