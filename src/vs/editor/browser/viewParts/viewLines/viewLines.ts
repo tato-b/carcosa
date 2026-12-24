@@ -733,7 +733,7 @@ export class ViewLines extends ViewPart implements IViewLines {
 			this._asyncUpdateLineWidths.cancel();
 		}
 
-		if (platform.isLinux && !this._asyncCheckMonospaceFontAssumptions.isScheduled()) {
+		if (platform.isLinuxHost && !this._asyncCheckMonospaceFontAssumptions.isScheduled()) {
 			const rendStartLineNumber = this._visibleLines.getStartLineNumber();
 			const rendEndLineNumber = this._visibleLines.getEndLineNumber();
 			for (let lineNumber = rendStartLineNumber; lineNumber <= rendEndLineNumber; lineNumber++) {

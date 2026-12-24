@@ -12,7 +12,7 @@ import { isCancellationError } from '../../../../base/common/errors.js';
 import { HierarchicalKind } from '../../../../base/common/hierarchicalKind.js';
 import { Disposable, DisposableStore } from '../../../../base/common/lifecycle.js';
 import { Mimes } from '../../../../base/common/mime.js';
-import { isLinux, isNative } from '../../../../base/common/platform.js';
+import { isLinuxHost, isNative } from '../../../../base/common/platform.js';
 import { upcast } from '../../../../base/common/types.js';
 import { generateUuid } from '../../../../base/common/uuid.js';
 import { localize } from '../../../../nls.js';
@@ -584,7 +584,7 @@ export class CopyPasteController extends Disposable implements IEditorContributi
 		}
 
 		// On Linux desktop a nonempty paste can come from PRIMARY, while Explorer resources are on CLIPBOARD.
-		const shouldReadResources = isNative && isLinux ? dataTransfer.size === 0 : !dataTransfer.has(Mimes.uriList);
+		const shouldReadResources = isNative && isLinuxHost ? dataTransfer.size === 0 : !dataTransfer.has(Mimes.uriList);
 		if (shouldReadResources) {
 			const resources = await this._clipboardService.readResources();
 			if (token.isCancellationRequested) {

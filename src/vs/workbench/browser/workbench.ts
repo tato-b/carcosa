@@ -11,7 +11,7 @@ import { isFirefox, isSafari, isChrome } from '../../base/browser/browser.js';
 import { mark } from '../../base/common/performance.js';
 import { onUnexpectedError, setUnexpectedErrorHandler } from '../../base/common/errors.js';
 import { Registry } from '../../platform/registry/common/platform.js';
-import { isWindows, isLinux, isWeb, isNative, isMacintosh } from '../../base/common/platform.js';
+import { isLinux, isMacintoshHost, isNative, isWeb, isWindows } from '../../base/common/platform.js';
 import { IWorkbenchContributionsRegistry, Extensions as WorkbenchExtensions } from '../common/contributions.js';
 import { IEditorFactoryRegistry, EditorExtensions } from '../common/editor.js';
 import { getSingletonServiceDescriptors } from '../../platform/instantiation/common/extensions.js';
@@ -249,7 +249,7 @@ export class Workbench extends Layout {
 
 	private fontAliasing: 'default' | 'antialiased' | 'none' | 'auto' | undefined;
 	private updateFontAliasing(e: IConfigurationChangeEvent | undefined, configurationService: IConfigurationService) {
-		if (!isMacintosh) {
+		if (!isMacintoshHost) {
 			return; // macOS only
 		}
 

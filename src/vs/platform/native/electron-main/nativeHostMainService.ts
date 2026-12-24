@@ -1279,9 +1279,11 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 
 	//#region Clipboard
 
+	private primarySelection = '';
+
 	async readClipboardText(windowId: number | undefined, type?: 'selection' | 'clipboard'): Promise<string> {
 		this.logService.trace(`readClipboardText in window ${windowId} with type:`, type);
-		const clipboardText = clipboard.readText(type);
+		const clipboardText = type === 'selection' && !isLinux ? this.primarySelection : clipboard.readText(type);
 		this.logService.trace(`clipboardText.length :`, clipboardText.length);
 		return clipboardText;
 	}
@@ -1301,6 +1303,10 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 	}
 
 	async writeClipboardText(windowId: number | undefined, text: string, type?: 'selection' | 'clipboard'): Promise<void> {
+		if (type === 'selection' && !isLinux) {
+			this.primarySelection = text; // only Linux has it, and elsewhere this would replace the clipboard
+			return;
+		}
 		return clipboard.writeText(text, type);
 	}
 

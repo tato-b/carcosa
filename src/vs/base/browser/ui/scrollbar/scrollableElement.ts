@@ -118,7 +118,7 @@ export class MouseWheelClassifier {
 	public acceptStandardWheelEvent(e: StandardWheelEvent): void {
 		if (isChrome) {
 			const zoom = getZoomFactor(dom.getWindow(e.browserEvent));
-			const pixels = platform.isLinux && zoom > 1 && e.browserEvent?.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? e.browserEvent : undefined;
+			const pixels = platform.isLinuxHost && zoom > 1 && e.browserEvent?.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? e.browserEvent : undefined;
 			this.accept(Date.now(), this._getUnzoomedDelta(e.deltaX, zoom, pixels?.deltaX), this._getUnzoomedDelta(e.deltaY, zoom, pixels?.deltaY));
 		} else {
 			this.accept(Date.now(), e.deltaX, e.deltaY);

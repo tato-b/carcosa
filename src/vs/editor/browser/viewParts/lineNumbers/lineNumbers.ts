@@ -157,7 +157,7 @@ export class LineNumbersOverlay extends DynamicViewOverlay {
 			return;
 		}
 
-		const lineHeightClassName = (platform.isLinux ? (this._lineHeight % 2 === 0 ? ' lh-even' : ' lh-odd') : '');
+		const lineHeightClassName = (platform.isLinuxHost ? (this._lineHeight % 2 === 0 ? ' lh-even' : ' lh-odd') : '');
 		const visibleStartLineNumber = ctx.visibleRange.startLineNumber;
 		const visibleEndLineNumber = ctx.visibleRange.endLineNumber;
 

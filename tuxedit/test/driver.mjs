@@ -27,6 +27,13 @@ const freePort = () => new Promise((resolve, reject) => {
 	server.listen(0, '127.0.0.1', () => { const { port } = server.address(); server.close(() => resolve(port)); });
 });
 
+const probe = join(root, '.build', 'tuxedit', 'probe.node');
+const modifierKeys = { ctrl: [59, 0x40001], shift: [56, 0x20002], alt: [58, 0x80020], ralt: [61, 0x80040], cmd: [55, 0x100008] };
+const keyCodes = {
+	a: 0, s: 1, d: 2, f: 3, h: 4, g: 5, z: 6, x: 7, c: 8, v: 9, b: 11, q: 12, w: 13, e: 14, r: 15, y: 16, t: 17, o: 31, u: 32, i: 34, p: 35, l: 37, j: 38, k: 40, n: 45, m: 46,
+	enter: 36, tab: 48, space: 49, backquote: 50, backspace: 51, escape: 53, f11: 103, insert: 114, home: 115, pageup: 116, delete: 117, f4: 118, end: 119, f2: 120, pagedown: 121, f1: 122, left: 123, right: 124, down: 125, up: 126
+};
+
 export const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export async function until(what, check, timeout = 30000) {
@@ -99,7 +106,37 @@ export async function launch({ args = [], settings = {}, env = {}, dir = mkdtemp
 		await page.waitForSelector('.monaco-workbench', { timeout: 60000 });
 
 		const main = await inspector(inspect);
+		execFileSync(join(root, 'tuxedit', 'native', 'build.sh'), [probe, join(root, 'tuxedit', 'test', 'probe.mm')]);
+		const native = (call, ...args) => main.evaluate(`(process.getBuiltinModule('module').createRequire('${root}/x.js')('${probe}').${call}(BrowserWindow.getAllWindows()[0].getNativeWindowHandle(), ...${JSON.stringify(args)}), undefined)`);
 		return {
+			/** Real key events, such as `press('ctrl+shift+left')` */
+			async press(...shortcuts) {
+				await native('makeKey');
+				for (const shortcut of shortcuts) {
+					const names = shortcut.split('+');
+					const code = keyCodes[names.pop()];
+					const modifiers = names.map(name => modifierKeys[name]);
+					let flags = 0;
+					for (const [modifierCode, flag] of modifiers) { flags += flag; await native('key', 12, modifierCode, flags); }
+					const extra = code >= 115 && code <= 126 ? (code >= 123 ? 0xa00000 : 0x800000) : 0;
+					await native('key', 10, code, flags + extra);
+					await native('key', 11, code, flags + extra);
+					for (const [modifierCode, flag] of modifiers.reverse()) { flags -= flag; await native('key', 12, modifierCode, flags); }
+				}
+				await sleep(150);
+			},
+			/** Real mouse events, at a position in the window */
+			async click(x, y, { button = 'left', modifiers = [], count = 1 } = {}) {
+				const [down, up, number] = { left: [1, 2, 0], right: [3, 4, 0], middle: [25, 26, 2] }[button];
+				const flags = modifiers.reduce((sum, name) => sum + modifierKeys[name][1], 0);
+				for (let i = 1; i <= count; i++) {
+					await native('mouse', down, x, y, flags, i, number);
+					await native('mouse', up, x, y, flags, i, number);
+				}
+				await sleep(200);
+			},
+			/** A picture of the frame of the window. What the page shows is not in it. */
+			captureFrame: file => native('capture', file),
 			dir, child, exit, browser, context, page, pages,
 			exited: () => exited,
 			/** Evaluates an expression in the main process, with everything of the electron module in scope */

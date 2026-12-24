@@ -29,7 +29,7 @@ const canUseFastRenderedViewLine = (function () {
 		return true;
 	}
 
-	if (platform.isLinux || browser.isFirefox || browser.isSafari) {
+	if (platform.isLinuxHost || browser.isFirefox || browser.isSafari) {
 		// On Linux, it appears that zooming affects char widths (in pixels), which is unexpected.
 		// --
 		// Even though we read character widths correctly, having read them at a specific zoom level

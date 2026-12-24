@@ -36,10 +36,10 @@ function extractKeyCode(e: KeyboardEvent): KeyCode {
 				break;
 		}
 	} else if (browser.isWebKit) {
-		if (platform.isMacintosh && keyCode === 93 && e.key !== 'ContextMenu') {
+		if (platform.isMacintoshHost && keyCode === 93 && e.key !== 'ContextMenu') {
 			// the two meta keys in the Mac have different key codes (91 and 93)
 			return KeyCode.Meta;
-		} else if (!platform.isMacintosh && keyCode === 92) {
+		} else if (!platform.isMacintoshHost && keyCode === 92) {
 			return KeyCode.Meta;
 		}
 	}

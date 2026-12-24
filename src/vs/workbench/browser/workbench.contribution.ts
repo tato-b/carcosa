@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { isStandalone } from '../../base/browser/browser.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '../../base/common/platform.js';
+import { isLinux, isMacintosh, isMacintoshHost, isNative, isWeb, isWindows } from '../../base/common/platform.js';
 import { localize } from '../../nls.js';
 import { Extensions as ConfigurationExtensions, ConfigurationScope, IConfigurationRegistry } from '../../platform/configuration/common/configurationRegistry.js';
 import product from '../../platform/product/common/product.js';
@@ -764,7 +764,7 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
 			'workbench.fontAliasing': {
 				'type': 'string',
 				'enum': ['default', 'antialiased', 'none', 'auto'],
-				'default': 'default',
+				'default': isMacintoshHost && !isWeb ? 'antialiased' : 'default', // text is as thin as on Linux
 				'description':
 					localize('fontAliasing', "Controls font aliasing method in the workbench."),
 				'enumDescriptions': [
@@ -773,7 +773,7 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
 					localize('workbench.fontAliasing.none', "Disables font smoothing. Text will show with jagged sharp edges."),
 					localize('workbench.fontAliasing.auto', "Applies `default` or `antialiased` automatically based on the DPI of displays.")
 				],
-				'included': isMacintosh
+				'included': isMacintoshHost
 			},
 			'workbench.settings.editor': {
 				'type': 'string',
