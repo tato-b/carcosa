@@ -1,76 +1,71 @@
-# Visual Studio Code - Open Source ("Code - OSS")
-[![Feature Requests](https://img.shields.io/github/issues/microsoft/vscode/feature-request.svg)](https://github.com/microsoft/vscode/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc)
-[![Bugs](https://img.shields.io/github/issues/microsoft/vscode/bug.svg)](https://github.com/microsoft/vscode/issues?utf8=✓&q=is%3Aissue+is%3Aopen+label%3Abug)
+# Tuxedit
 
-## The Repository
+A fork of [Visual Studio Code](https://github.com/microsoft/vscode) for macOS that behaves as the editor does on Linux, and looks like a GNOME application on Ubuntu.
 
-This repository ("`Code - OSS`") is where we (Microsoft) develop the [Visual Studio Code](https://code.visualstudio.com) product together with the community. Not only do we work on code and issues here, but we also publish our [roadmap](https://github.com/microsoft/vscode/wiki/Roadmap), [monthly iteration plans](https://github.com/microsoft/vscode/wiki/Iteration-Plans), and our [endgame plans](https://github.com/microsoft/vscode/wiki/Running-the-Endgame). This source code is available to everyone under the standard [MIT license](https://github.com/microsoft/vscode/blob/main/LICENSE.txt).
+It is a native application for Apple silicon. What is different is the design: the parts of VS Code that follow the habits of macOS follow the ones of Linux here.
 
-## Visual Studio Code
+Tuxedit is not made, supported or endorsed by Microsoft. It is based on version 1.151.1 of VS Code.
 
-<p align="center">
-  <img alt="VS Code in action" src="https://github.com/user-attachments/assets/56af271c-949d-454c-a3ea-16188c063414">
-</p>
+## What is different from VS Code on macOS
 
-[Visual Studio Code](https://code.visualstudio.com) is a distribution of the `Code - OSS` repository with Microsoft-specific customizations released under a traditional [Microsoft product license](https://code.visualstudio.com/License/).
+- **Window:** minimize, maximize and close buttons on the right, the menu bar in the window with Alt mnemonics, maximizing instead of a full screen Space, a double click on the title bar that maximizes.
+- **Keyboard:** the shortcuts of Linux with Ctrl and Alt, and their labels. Home, End and Ctrl with the arrow keys work in text as they do on Linux. Holding a key repeats it. Command works as Ctrl too.
+- **Mouse:** selected text can be pasted with the middle button, and Ctrl+click is a click with Ctrl.
+- **Behavior:** the application quits with its last window. Dialogs, including the ones for opening and saving files, are the ones of the editor.
+- **Terminal:** Ctrl+Shift+C and Ctrl+Shift+V copy and paste, a right click opens the menu, and the palette is Adwaita Dark.
+- **Look:** the color themes Yaru Dark and Yaru Light, the header bar, buttons, menus and tabs of GTK, and the Ubuntu fonts.
+- **Extensions** come from [Open VSX](https://open-vsx.org).
+- **Its own data:** settings and extensions are apart from the ones of VS Code, and both can run at the same time.
 
-[Visual Studio Code](https://code.visualstudio.com) combines the simplicity of a code editor with what developers need for their core edit-build-debug cycle. It provides comprehensive code editing, navigation, and understanding support along with lightweight debugging, a rich extensibility model, and lightweight integration with existing tools.
+[tuxedit/docs/INVENTORY.md](tuxedit/docs/INVENTORY.md) lists every change, and what stays as on macOS and why.
 
-Visual Studio Code is updated monthly with new features and bug fixes. You can download it for Windows, macOS, and Linux on the [Visual Studio Code website](https://code.visualstudio.com/Download). To get the latest releases every day, install the [Insiders build](https://code.visualstudio.com/insiders).
+### Settings of this fork
 
-## Contributing
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `workbench.gnomeStyle` | `true` | Shapes of GTK for the header bar, buttons, menus and tabs |
+| `keyboard.commandKey` | `ctrl` | What Command is: `ctrl`, or `super` for the Super key |
+| `keyboard.optionKey` | `both` | Which Option keys are Alt: `both`, `left`, `right` or `none`. The others write special characters |
 
-There are many ways in which you can participate in this project, for example:
+All settings and themes of VS Code are still there. To get the file panels of macOS back, turn off `files.simpleDialog.enable`.
 
-* [Submit bugs and feature requests](https://github.com/microsoft/vscode/issues), and help us verify them as they are checked in
-* Review [source code changes](https://github.com/microsoft/vscode/pulls)
-* Review the [documentation](https://github.com/microsoft/vscode-docs) and make pull requests for anything from typos to new content.
+## Build
 
-If you are interested in fixing issues and contributing directly to the codebase, please see the document [How to Contribute](https://github.com/microsoft/vscode/wiki/How-to-Contribute), which covers the following:
+You need a Mac with Apple silicon and the Command Line Tools (`xcode-select --install`). Node and pnpm are downloaded into the repository.
 
-* [How to build and run from source](https://github.com/microsoft/vscode/wiki/How-to-Contribute)
-* [The development workflow, including debugging and running tests](https://github.com/microsoft/vscode/wiki/How-to-Contribute#debugging)
-* [Coding guidelines](https://github.com/microsoft/vscode/wiki/Coding-Guidelines)
-* [Submitting pull requests](https://github.com/microsoft/vscode/wiki/How-to-Contribute#pull-requests)
-* [Finding an issue to work on](https://github.com/microsoft/vscode/wiki/How-to-Contribute#where-to-contribute)
-* [Contributing to translations](https://aka.ms/vscodeloc)
+```bash
+git clone https://github.com/tato-b/tuxedit.git
+cd tuxedit
+. tuxedit/env.sh
+pnpm install
+tuxedit/build.sh --install
+```
 
-## Feedback
+This puts `Tuxedit.app` into `~/Applications`. The command line program is `Tuxedit.app/Contents/Resources/app/bin/tuxedit`. The command “Shell Command: Install 'tuxedit' command in PATH” makes a link to it.
 
-* Ask a question on [Stack Overflow](https://stackoverflow.com/questions/tagged/vscode)
-* [Request a new feature](CONTRIBUTING.md)
-* Upvote [popular feature requests](https://github.com/microsoft/vscode/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc)
-* [File an issue](https://github.com/microsoft/vscode/issues)
-* Connect with the extension author community on [GitHub Discussions](https://github.com/microsoft/vscode-discussions/discussions) or [Slack](https://aka.ms/vscode-dev-community)
-* Follow [@code](https://x.com/code) and let us know what you think!
+[tuxedit/docs/DEVELOPMENT.md](tuxedit/docs/DEVELOPMENT.md) is about working on the code and taking over a new version of VS Code.
 
-See our [wiki](https://github.com/microsoft/vscode/wiki/Feedback-Channels) for a description of each of these channels and information on some other available community-driven channels.
+## Limitations
 
-## Related Projects
+- Some extensions are published for Microsoft's products only, and are not on Open VSX:
 
-Many of the core components and extensions to VS Code live in their own repositories on GitHub. For example, the [node debug adapter](https://github.com/microsoft/vscode-node-debug) and the [mono debug adapter](https://github.com/microsoft/vscode-mono-debug) repositories are separate from each other. For a complete list, please visit the [Related Projects](https://github.com/microsoft/vscode/wiki/Related-Projects) page on our [wiki](https://github.com/microsoft/vscode/wiki).
+  | Missing | What there is instead |
+  | --- | --- |
+  | Pylance | [BasedPyright](https://open-vsx.org/extension/detachhead/basedpyright) |
+  | Remote - SSH | [Open Remote - SSH](https://open-vsx.org/extension/jeanp413/open-remote-ssh) |
+  | C/C++ | [clangd](https://open-vsx.org/extension/llvm-vs-code-extensions/vscode-clangd) |
+  | Dev Containers, WSL, C#, C# Dev Kit, Live Share | |
 
-## Bundled Extensions
-
-VS Code includes a set of built-in extensions located in the [extensions](extensions) folder, including grammars and snippets for many languages. Extensions that provide rich language support (inline suggestions, Go to Definition) for a language have the suffix `language-features`. For example, the `json` extension provides coloring for `JSON` and the `json-language-features` extension provides rich language support for `JSON`.
-
-## Development Container
-
-This repository includes a Visual Studio Code Dev Containers / GitHub Codespaces development container.
-
-* For [Dev Containers](https://aka.ms/vscode-remote/download/containers), use the **Dev Containers: Clone Repository in Container Volume...** command, which creates a Docker volume for better disk I/O on macOS and Windows.
-  * If you already have VS Code and Docker installed, you can also click [here](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/microsoft/vscode) to get started. This will cause VS Code to automatically install the Dev Containers extension if needed, clone the source code into a container volume, and spin up a dev container for use.
-
-* For Codespaces, install the [GitHub Codespaces](https://marketplace.visualstudio.com/items?itemName=GitHub.codespaces) extension in VS Code, and use the **Codespaces: Create New Codespace** command.
-
-Docker / the Codespace should have at least **4 cores and 6 GB of RAM (8 GB recommended)** to run a full build. See the [development container README](.devcontainer/README.md) for more information.
-
-## Code of Conduct
-
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+  Whether these replacements do what you need is up to you to find out. They are not a part of this fork, and were not tested with it.
+- The build is for Apple silicon, and there are no automatic updates.
+- The application isn't notarized. A build of your own runs without that. A copy from another computer is stopped by Gatekeeper.
+- macOS keeps some keys for itself. For Ctrl with the arrow keys, turn off the shortcuts of Mission Control in the system settings. If you have a program that swaps Ctrl and Command, exempt `io.github.tato-b.Tuxedit`.
+- The primary selection works inside of the application only, since macOS has none.
+- Extensions see that they run on macOS. One that has its own check of the platform may show texts or keys for macOS.
+- The menu bar at the top of the screen can't be removed. It has “New Window” and “Quit” only.
 
 ## License
 
-Copyright (c) Microsoft Corporation. All rights reserved.
+The code is under the [MIT license](LICENSE.txt), as VS Code. The fonts in [resources/fonts](resources/fonts) are under the [Ubuntu Font Licence](resources/fonts/LICENCE.txt). The Yaru and Adwaita looks were made anew from their colors and measures, without files from these projects.
 
-Licensed under the [MIT](LICENSE.txt) license.
+Ubuntu is a trademark of Canonical, GNOME one of the GNOME Foundation, and Visual Studio Code one of Microsoft. None of them has to do with this fork.

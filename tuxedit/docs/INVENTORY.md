@@ -57,6 +57,7 @@ A web server build (`server-web`) still takes the platform from the browser, as 
 | Menlo 12 | Ubuntu Sans Mono 14 in the editor, Ubuntu Mono 14 in the terminal, Ubuntu Sans in the user interface | `fontInfo.ts`, `style.css`, `terminalConfiguration.ts` |
 | Bold text rendering | `workbench.fontAliasing: "antialiased"`, close to the text on Linux | `workbench.contribution.ts` |
 | Context menus of macOS | Context menus of the editor | follows from the title bar |
+| Line height 1 in the terminal | Stays 1, though VS Code has 1.1 on Linux, since GNOME Terminal has 1 | `terminal.ts` |
 | Terminal: Command keys, Option as character key, selection by Option, words on right click | As on Linux: Ctrl+Shift+C and Ctrl+Shift+V, Alt sends Escape, a right click opens the menu | follows from `isLinux`, `navigator.platform` |
 
 ### Look
@@ -87,6 +88,13 @@ The setting `workbench.gnomeStyle` turns the shapes of GTK on (default) or off. 
 | Trash | Files go to the Trash of macOS. The wording is the same as on Linux |
 | macOS' own shortcuts, such as Command+Tab, and its menu bar at the top | An application can't change them |
 | Text input, dictation, spell checking of the system, accessibility | Would be lost otherwise |
+
+## Changed because this is a fork
+
+| What | Where |
+| --- | --- |
+| Name, icon, bundle ID, folders, URL protocol | `product.json`, `resources/darwin` |
+| Extensions come from Open VSX. Its Ed25519 signatures are checked with a public key that comes with the application | `product.json`, `extensionSignatureVerificationService.ts` |
 
 ## Not done
 
