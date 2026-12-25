@@ -56,14 +56,14 @@ git fetch upstream tag 1.152.0 --no-tags
 git merge 1.152.0
 ```
 
-1. Merge a release tag, not `main`. Take upstream's side in `.github`, `pnpm-lock.yaml` and `cglicenses.json`. In `product.json` and `README.md` keep this fork's side, but look for new keys in `product.json`.
+1. Merge a release tag, not `main`. Take upstream's side in `pnpm-lock.yaml` and `cglicenses.json`. In `product.json` and `README.md` keep this fork's side, but look for new keys in `product.json`.
 2. Run `. tuxedit/env.sh` again, since the version of Node may be new, and then `pnpm install`.
 3. Run `node tuxedit/check-platform.mjs`. It lists the new lines that ask for the platform. For each one, decide whether it is about design, and then leave it alone, or about the system, and then import `isMacintoshHost as isMacintosh`. When all are reviewed, run it with `--accept`, and commit the new `platform-baseline.json`.
 4. If `src/vs/workbench/contrib/webview/browser/pre/index.html` changed, the hash of its script in the content security policy has to be computed again. The console of a webview shows the right one.
 5. Run the type check and the unit tests, and compare the failures with the list above.
 6. Build, and go through the window buttons, menus, a dialog, the terminal, a Markdown preview and the installation of an extension.
 
-Pushing needs a token with the `workflow` scope when `.github/workflows` has changed. The actions of upstream are turned off in this fork.
+The actions of upstream are turned off in this fork, so `.github/workflows` has no effect. GitHub refuses a push that changes these files when the token has no `workflow` scope. To push with such a token, make them the same as on the `main` branch of the fork: `git checkout origin/main -- .github/workflows`.
 
 ## Extension signatures
 
