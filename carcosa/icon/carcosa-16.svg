@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+	<!-- carcosa.svg for 16px, where three lines would run into each other -->
+	<defs>
+		<linearGradient id="sky" x1="0" y1="100" x2="0" y2="912" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbd649"/><stop offset="1" stop-color="#f0a01c"/></linearGradient>
+		<clipPath id="above"><path d="M100 100h824v502H100z"/></clipPath>
+	</defs>
+	<rect x="100" y="112" width="824" height="812" rx="150"/>
+	<path d="M100 602V250a150 150 0 0 1 150-150h524a150 150 0 0 1 150 150v352z" fill="url(#sky)"/>
+	<g clip-path="url(#above)">
+		<circle cx="596" cy="470" r="222" fill="#fff6dc"/>
+		<circle cx="392" cy="560" r="150" fill="#d9571a"/>
+	</g>
+	<path d="M100 600h824v162a150 150 0 0 1-150 150H250a150 150 0 0 1-150-150z" fill="#1d1b18"/>
+	<g fill="none" stroke-width="56" stroke-linecap="round">
+		<path d="M508 672h200M572 800h72" stroke="#fff6dc"/>
+		<path d="M284 672h72M348 800h8" stroke="#d9571a"/>
+	</g>
+</svg>
