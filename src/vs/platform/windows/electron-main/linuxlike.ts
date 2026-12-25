@@ -1,5 +1,5 @@
 /*---------------------------------------------------------------------------------------------
- *  Copyright (c) the Tuxedit contributors. All rights reserved.
+ *  Copyright (c) the Carcosa contributors. All rights reserved.
  *  Licensed under the MIT License. See LICENSE.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
@@ -11,7 +11,7 @@ import { isMacintoshHost } from '../../../base/common/platform.js';
 import { IConfigurationService } from '../../configuration/common/configuration.js';
 import { ILogService } from '../../log/common/log.js';
 
-/** The native module in tuxedit/native, which does what the window manager and the toolkit do on Linux. */
+/** The native module in carcosa/native, which does what the window manager and the toolkit do on Linux. */
 interface ILinuxLikeModule {
 	decorate(handle: Buffer, options: { dark?: boolean; fullscreen?: boolean }): void;
 	getWorkArea(handle: Buffer): electron.Rectangle;
@@ -53,7 +53,7 @@ export function initializeLinuxLike(appRoot: string, configurationService: IConf
 
 	const require = createRequire(import.meta.url);
 	try {
-		nativeModule = require(process.env['VSCODE_DEV'] ? join(appRoot, '.build', 'tuxedit', 'linuxlike.node') : join(appRoot, 'linuxlike.node'));
+		nativeModule = require(process.env['VSCODE_DEV'] ? join(appRoot, '.build', 'carcosa', 'linuxlike.node') : join(appRoot, 'linuxlike.node'));
 	} catch (error) {
 		logService.error('[linuxlike] windows and keys are not like on Linux', error);
 		return;

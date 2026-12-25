@@ -59,7 +59,7 @@
 	"src/vs/base/common/keybindings.ts": "1eef8758 348431f9",
 	"src/vs/base/common/labels.ts": "35c29f4f 56b230fe 74c39d39 c8a49fbb d8e5c972 f2588b46",
 	"src/vs/base/common/path.ts": "37b29e3c",
-	"src/vs/base/common/platform.ts": "02a48ebb 03ec15fd 069720a6 12394a89 14774332 16cd5200 36c2820f 424d42df 4492ef56 4c9297d9 504d0635 542d99c5 62177220 687090af 68f5a8e8 6bf91274 6dc88ba7 6fac77e6 7b286b38 848a3afb 8c259f0e a0325034 a4e7adc1 a8c03929 b51a8247 c7df09fb c8632d85 e68ace0f f8f0ae36",
+	"src/vs/base/common/platform.ts": "02a48ebb 03ec15fd 069720a6 12394a89 14774332 16cd5200 36c2820f 424d42df 4492ef56 4c9297d9 504d0635 542d99c5 62177220 687090af 68f5a8e8 6bf91274 6dc88ba7 6fac77e6 7b286b38 848a3afb 8c259f0e a0325034 a4e7adc1 b51a8247 c7df09fb c8632d85 e68ace0f eb45c91e f8f0ae36",
 	"src/vs/base/common/process.ts": "0ff32332 17393669 3dad9f1e",
 	"src/vs/base/common/product.ts": "b999eaac",
 	"src/vs/base/common/resources.ts": "b9e62046 f6b6530a",

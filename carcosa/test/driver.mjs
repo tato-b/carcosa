@@ -27,7 +27,7 @@ const freePort = () => new Promise((resolve, reject) => {
 	server.listen(0, '127.0.0.1', () => { const { port } = server.address(); server.close(() => resolve(port)); });
 });
 
-const probe = join(root, '.build', 'tuxedit', 'probe.node');
+const probe = join(root, '.build', 'carcosa', 'probe.node');
 const modifierKeys = { ctrl: [59, 0x40001], shift: [56, 0x20002], alt: [58, 0x80020], ralt: [61, 0x80040], cmd: [55, 0x100008] };
 const keyCodes = {
 	a: 0, s: 1, d: 2, f: 3, h: 4, g: 5, z: 6, x: 7, c: 8, v: 9, b: 11, q: 12, w: 13, e: 14, r: 15, y: 16, t: 17, o: 31, u: 32, i: 34, p: 35, l: 37, j: 38, k: 40, n: 45, m: 46,
@@ -47,9 +47,9 @@ export async function until(what, check, timeout = 30000) {
 	throw new Error(`Timed out waiting for ${what}${last ? `: ${last.message}` : ''}`);
 }
 
-/** The app to test: TUXEDIT_TEST_APP, or the development build */
+/** The app to test: CARCOSA_TEST_APP, or the development build */
 export function appCommand() {
-	const app = process.env.TUXEDIT_TEST_APP;
+	const app = process.env.CARCOSA_TEST_APP;
 	const product = require('./product.json');
 	if (app) {
 		return { command: join(app, 'Contents', 'MacOS', product.nameShort), args: [], env: {} };
@@ -61,7 +61,7 @@ export function appCommand() {
 	};
 }
 
-export async function launch({ args = [], settings = {}, env = {}, dir = mkdtempSync(join(tmpdir(), 'tux-')), log = process.env.TUXEDIT_TEST_LOG } = {}) {
+export async function launch({ args = [], settings = {}, env = {}, dir = mkdtempSync(join(tmpdir(), 'carcosa-')), log = process.env.CARCOSA_TEST_LOG } = {}) {
 	const userDir = join(dir, 'data', 'User');
 	mkdirSync(userDir, { recursive: true });
 	if (!existsSync(join(userDir, 'settings.json'))) {
@@ -77,7 +77,7 @@ export async function launch({ args = [], settings = {}, env = {}, dir = mkdtemp
 
 	const [cdp, inspect] = [await freePort(), await freePort()];
 	const app = appCommand();
-	const childEnv = { ...process.env, ...app.env, TUXEDIT_TEST_BACKGROUND: '1', ...env };
+	const childEnv = { ...process.env, ...app.env, CARCOSA_TEST_BACKGROUND: '1', ...env };
 	delete childEnv.ELECTRON_RUN_AS_NODE;
 	for (const key of Object.keys(childEnv)) {
 		if (key.startsWith('VSCODE_') && !(key in app.env) && !(key in env)) {
@@ -107,7 +107,7 @@ export async function launch({ args = [], settings = {}, env = {}, dir = mkdtemp
 		await page.waitForSelector('.monaco-workbench', { timeout: 60000 });
 
 		const main = await inspector(inspect);
-		execFileSync(join(root, 'tuxedit', 'native', 'build.sh'), [probe, join(root, 'tuxedit', 'test', 'probe.mm')]);
+		execFileSync(join(root, 'carcosa', 'native', 'build.sh'), [probe, join(root, 'carcosa', 'test', 'probe.mm')]);
 		const native = (call, ...args) => main.evaluate(`(process.getBuiltinModule('module').createRequire('${root}/x.js')('${probe}').${call}(BrowserWindow.getAllWindows()[0].getNativeWindowHandle(), ...${JSON.stringify(args)}), undefined)`);
 		await native('makeKey'); // loads the probe, which also takes the app away from the real clipboard
 		return {
@@ -156,7 +156,7 @@ export async function launch({ args = [], settings = {}, env = {}, dir = mkdtemp
 				if (!exited) { child.kill('SIGTERM'); }
 				await Promise.race([exit, sleep(8000)]);
 				if (!exited) { child.kill('SIGKILL'); await exit; }
-				if (!process.env.TUXEDIT_TEST_KEEP) { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
+				if (!process.env.CARCOSA_TEST_KEEP) { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
 			}
 		};
 	} catch (error) {

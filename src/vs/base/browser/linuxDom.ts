@@ -1,5 +1,5 @@
 /*---------------------------------------------------------------------------------------------
- *  Copyright (c) the Tuxedit contributors. All rights reserved.
+ *  Copyright (c) the Carcosa contributors. All rights reserved.
  *  Licensed under the MIT License. See LICENSE.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
@@ -8,7 +8,7 @@
  *
  * - `navigator.platform` says Linux. Libraries, such as the terminal, take the meaning of keys from it.
  * - Ctrl with the left mouse button: Chromium on macOS sends a context menu instead of a click then. So
- *   the native module (tuxedit/native) passes it on as Command, and this turns it into Ctrl again.
+ *   the native module (carcosa/native) passes it on as Command, and this turns it into Ctrl again.
  *
  * Webviews have the same code in `webview/browser/pre/index.html`.
  */

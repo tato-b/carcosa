@@ -1,10 +1,12 @@
-# Tuxedit
+# Carcosa
 
 A fork of [Visual Studio Code](https://github.com/microsoft/vscode) for macOS that behaves as the editor does on Linux, and looks like a GNOME application on Ubuntu.
 
 It is a native application for Apple silicon. What is different is the design: the parts of VS Code that follow the habits of macOS follow the ones of Linux here.
 
-Tuxedit is not made, supported or endorsed by Microsoft. It is based on version 1.151.1 of VS Code.
+The name is that of the city Carcosa in the stories of Ambrose Bierce and Robert W. Chambers.
+
+Carcosa is not made, supported or endorsed by Microsoft. It is based on version 1.151.1 of VS Code.
 
 ## What is different from VS Code on macOS
 
@@ -17,7 +19,7 @@ Tuxedit is not made, supported or endorsed by Microsoft. It is based on version 
 - **Extensions** come from [Open VSX](https://open-vsx.org).
 - **Its own data:** settings and extensions are apart from the ones of VS Code, and both can run at the same time.
 
-[tuxedit/docs/INVENTORY.md](tuxedit/docs/INVENTORY.md) lists every change, and what stays as on macOS and why.
+[carcosa/docs/INVENTORY.md](carcosa/docs/INVENTORY.md) lists every change, and what stays as on macOS and why.
 
 ### Settings of this fork
 
@@ -34,16 +36,16 @@ All settings and themes of VS Code are still there. To get the file panels of ma
 You need a Mac with Apple silicon and the Command Line Tools (`xcode-select --install`). Node and pnpm are downloaded into the repository.
 
 ```bash
-git clone https://github.com/tato-b/tuxedit.git
-cd tuxedit
-. tuxedit/env.sh
+git clone https://github.com/tato-b/carcosa.git
+cd carcosa
+. carcosa/env.sh
 pnpm install
-tuxedit/build.sh --install
+carcosa/build.sh --install
 ```
 
-This puts `Tuxedit.app` into `~/Applications`. The command line program is `Tuxedit.app/Contents/Resources/app/bin/tuxedit`. The command “Shell Command: Install 'tuxedit' command in PATH” makes a link to it.
+This puts `Carcosa.app` into `~/Applications`. The command line program is `Carcosa.app/Contents/Resources/app/bin/carcosa`. The command “Shell Command: Install 'carcosa' command in PATH” makes a link to it.
 
-[tuxedit/docs/DEVELOPMENT.md](tuxedit/docs/DEVELOPMENT.md) is about working on the code and taking over a new version of VS Code.
+[carcosa/docs/DEVELOPMENT.md](carcosa/docs/DEVELOPMENT.md) is about working on the code and taking over a new version of VS Code.
 
 ## Limitations
 
@@ -59,7 +61,7 @@ This puts `Tuxedit.app` into `~/Applications`. The command line program is `Tuxe
   Whether these replacements do what you need is up to you to find out. They are not a part of this fork, and were not tested with it.
 - The build is for Apple silicon, and there are no automatic updates.
 - The application isn't notarized. A build of your own runs without that. A copy from another computer is stopped by Gatekeeper.
-- macOS keeps some keys for itself. For Ctrl with the arrow keys, turn off the shortcuts of Mission Control in the system settings. If you have a program that swaps Ctrl and Command, exempt `io.github.tato-b.Tuxedit`.
+- macOS keeps some keys for itself. For Ctrl with the arrow keys, turn off the shortcuts of Mission Control in the system settings. If you have a program that swaps Ctrl and Command, exempt `io.github.tato-b.Carcosa`.
 - The primary selection works inside of the application only, since macOS has none.
 - Extensions see that they run on macOS. One that has its own check of the platform may show texts or keys for macOS.
 - The menu bar at the top of the screen can't be removed. It has “New Window” and “Quit” only.

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Makes Tuxedit.app.
+# Makes Carcosa.app.
 #   build.sh [--quick] [--finish] [--install]
 #     --quick    don't minify, which is faster to build
 #     --finish   take what is built already, and do the last steps only
-#     --install  put the application into ~/Applications (TUXEDIT_INSTALL_DIR), where it replaces an older one
-# TUXEDIT_SIGN_IDENTITY has the name of a certificate to sign with. It can be in tuxedit/local.env, which is not
+#     --install  put the application into ~/Applications (CARCOSA_INSTALL_DIR), where it replaces an older one
+# CARCOSA_SIGN_IDENTITY has the name of a certificate to sign with. It can be in carcosa/local.env, which is not
 # in the repository. Without one the signature is ad hoc: macOS then asks for permissions again after each build.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -36,7 +36,7 @@ fi
 
 node "$here/finish.mjs" "$app"
 
-identity="${TUXEDIT_SIGN_IDENTITY:--}"
+identity="${CARCOSA_SIGN_IDENTITY:--}"
 sign() { codesign --force --sign "$identity" --options runtime --timestamp=none "$@"; }
 # From the inside to the outside: what is not a bundle, the frameworks and helpers, and the application
 find "$app/Contents" -type f ! -path '*/Contents/MacOS/*' \( -name '*.node' -o -name '*.dylib' -o -perm +111 \) -print0 | while IFS= read -r -d '' file; do
@@ -49,7 +49,7 @@ codesign --verify --deep --strict "$app"
 echo "Built $app"
 
 if [ -n "$install" ]; then
-	target="${TUXEDIT_INSTALL_DIR:-$HOME/Applications}"
+	target="${CARCOSA_INSTALL_DIR:-$HOME/Applications}"
 	if pgrep -f "^$target/$name.app/" >/dev/null; then
 		echo "$name is running. Quit it, and run this again with --finish --install." >&2
 		exit 1

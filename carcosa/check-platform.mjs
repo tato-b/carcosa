@@ -32,7 +32,7 @@ if (process.argv.includes('--accept')) {
 	const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, 'utf8')) : {};
 	const news = Object.keys(found).flatMap(file => [...found[file]].filter(hash => !baseline[file]?.split(' ').includes(hash)).map(hash => places.get(`${file} ${hash}`)));
 	if (news.length) {
-		console.error(`${news.join('\n')}\n\n${news.length} lines ask for the platform and were not reviewed. See tuxedit/docs/INVENTORY.md, then run: node tuxedit/check-platform.mjs --accept`);
+		console.error(`${news.join('\n')}\n\n${news.length} lines ask for the platform and were not reviewed. See carcosa/docs/INVENTORY.md, then run: node carcosa/check-platform.mjs --accept`);
 		process.exit(1);
 	}
 	console.log('Platform checks: nothing new');

@@ -150,12 +150,12 @@ if (_isMacintosh) {
 }
 
 /**
- * Tuxedit is a Linux application that runs on macOS. `isMacintosh`, `isLinux`, `platform`
+ * Carcosa is a Linux application that runs on macOS. `isMacintosh`, `isLinux`, `platform`
  * and `OS` tell how the application looks and behaves: on a Mac they say Linux.
  *
  * What the operating system really is, is in `isMacintoshHost`, `isLinuxHost`, `hostPlatform`
  * and `hostOS`. These are only for technical matters, such as file systems, processes, and what
- * Electron can do. See tuxedit/docs/INVENTORY.md.
+ * Electron can do. See carcosa/docs/INVENTORY.md.
  */
 export const isMacintoshHost = _isMacintoshHost;
 export const isLinuxHost = _isLinuxHost;

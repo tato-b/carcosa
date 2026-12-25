@@ -1,6 +1,6 @@
 # What was specific to macOS, and what happened to it
 
-VS Code decides hundreds of things by asking for the platform. Tuxedit sorts them into two kinds:
+VS Code decides hundreds of things by asking for the platform. Carcosa sorts them into two kinds:
 
 - **Design decisions** follow Linux: keys, menus, window controls, defaults, wording, dialogs.
 - **Technical matters** follow the system that is really there: file systems, processes, shells, signing, what Electron can do.
@@ -11,7 +11,7 @@ VS Code decides hundreds of things by asking for the platform. Tuxedit sorts the
 
 Code of the second kind asks for `isMacintoshHost`, `isLinuxHost`, `hostPlatform` or `hostOS`. In most files only the import is different (`import { isMacintoshHost as isMacintosh } …`), so that merges stay easy.
 
-`tuxedit/check-platform.mjs` finds the lines that ask for the platform and compares them with the ones that were reviewed (`tuxedit/platform-baseline.json`). It runs in each build. After a merge it lists what is new.
+`carcosa/check-platform.mjs` finds the lines that ask for the platform and compares them with the ones that were reviewed (`carcosa/platform-baseline.json`). It runs in each build. After a merge it lists what is new.
 
 A web server build (`server-web`) still takes the platform from the browser, as upstream. Web workers inside the application do so too, and see macOS. They have no user interface.
 
@@ -19,13 +19,13 @@ A web server build (`server-web`) still takes the platform from the browser, as 
 
 ### Window
 
-| On macOS | In Tuxedit | Where |
+| On macOS | In Carcosa | Where |
 | --- | --- | --- |
 | Traffic lights on the left | Round minimize, maximize and close buttons on the right | `platform/window/common/window.ts`, `windowImpl.ts`, `gnomeStyle.css` |
 | Menu bar of the system | Menu bar in the window with Alt mnemonics | follows from `isLinux` |
 | System menu bar has all commands | Has “New Window” and “Quit” only, since macOS insists on a menu bar | `platform/menubar/electron-main/menubar.ts` |
 | Full screen in a Space of its own | Full screen (F11) on the same desktop, without animation | `windowImpl.ts` (simple full screen) |
-| Zoom | Maximize, up to the panel and the Dock. A gap that the window manager Rectangle is set to leave free stays free | `tuxedit/native/linuxlike.mm` |
+| Zoom | Maximize, up to the panel and the Dock. A gap that the window manager Rectangle is set to leave free stays free | `carcosa/native/linuxlike.mm` |
 | Double click on the title bar does what the system settings say | Maximizes | `linuxlike.ts` |
 | Corners of macOS on all sides | 12px at the top, square at the bottom, square when maximized or tiled, with the shadow of GTK | `linuxlike.mm` |
 | Application stays without windows | Quits with the last window | follows from `isLinux` |
@@ -34,7 +34,7 @@ A web server build (`server-web`) still takes the platform from the browser, as 
 
 ### Keyboard and mouse
 
-| On macOS | In Tuxedit | Where |
+| On macOS | In Carcosa | Where |
 | --- | --- | --- |
 | Command is the main modifier | Ctrl, with the key bindings and labels of Linux. Extensions get their Linux key bindings | follows from `isLinux`, `menusExtensionPoint.ts` |
 | Command | Works as Ctrl too, for people who have it in their fingers. `keyboard.commandKey: "super"` makes it the Super key | `linuxlike.mm` |
@@ -49,7 +49,7 @@ A web server build (`server-web`) still takes the platform from the browser, as 
 
 ### Dialogs, wording, defaults
 
-| On macOS | In Tuxedit | Where |
+| On macOS | In Carcosa | Where |
 | --- | --- | --- |
 | Alert sheets | Dialogs in the window (`window.dialogStyle: "custom"`) | `desktop.contribution.ts` |
 | Open and save panels of macOS | The file dialog of the editor (`files.simpleDialog.enable: true`). Turn the setting off for the panels of macOS | `files.contribution.ts` |
@@ -84,7 +84,7 @@ The setting `workbench.gnomeStyle` turns the shapes of GTK on (default) or off. 
 | Sandboxes, ports, proxies, keychain, IPC path lengths, telemetry about the system, process lists | System interfaces |
 | Keyboard layout names and mappings from macOS | The layout is the one of the system |
 | Opening files and links from the Finder, the Dock menu, the badge of the Dock icon | Other parts of the system ask for them, and there is no Linux counterpart that would work there |
-| “Install 'tuxedit' command in PATH” | There is no package manager that would do it |
+| “Install 'carcosa' command in PATH” | There is no package manager that would do it |
 | How to get Git when it is missing | The text for macOS is the one that helps |
 | Trash | Files go to the Trash of macOS. The wording is the same as on Linux |
 | macOS' own shortcuts, such as Command+Tab, and its menu bar at the top | An application can't change them |

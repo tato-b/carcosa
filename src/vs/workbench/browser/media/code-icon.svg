@@ -1,17 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824">
 	<defs>
-		<linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset="1" stop-color="#2c2c2c"/></linearGradient>
-		<linearGradient id="silk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2733f"/><stop offset="1" stop-color="#d9481a"/></linearGradient>
-		<clipPath id="tile"><rect x="100" y="100" width="824" height="812" rx="150"/></clipPath>
+		<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9d03c"/><stop offset="1" stop-color="#eda41c"/></linearGradient>
+		<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4640c"/><stop offset="1" stop-color="#8f4a06"/></linearGradient>
 	</defs>
-	<rect x="100" y="112" width="824" height="812" rx="150" fill="#141414"/>
-	<rect x="100" y="100" width="824" height="812" rx="150" fill="url(#cloth)"/>
-	<g clip-path="url(#tile)">
-		<path d="M282 100h460L512 912z" fill="#fafafa"/>
-		<path d="M282 100L512 912 236 470l84-54-120-66 0-250z" fill="#1d1d1d"/>
-		<path d="M742 100L512 912 788 470l-84-54 120-66 0-250z" fill="#1d1d1d"/>
-	</g>
-	<path d="M512 262C452 200 384 172 340 178c-14 2-22 12-22 26v116c0 14 8 24 22 26 44 6 112-22 172-84 60 62 128 90 172 84 14-2 22-12 22-26V204c0-14-8-24-22-26-44-6-112 22-172 84z" fill="url(#silk)"/>
-	<rect x="466" y="212" width="92" height="100" rx="24" fill="#b83a10"/>
-	<path d="M468 420c22 0 36 6 44 16 8-10 22-16 44-16v28c-20 0-30 8-30 26v132c0 18 10 26 30 26v28c-22 0-36-6-44-16-8 10-22 16-44 16v-28c20 0 30-8 30-26V474c0-18-10-26-30-26z" fill="#3d3d3d"/>
+	<rect x="100" y="112" width="824" height="812" rx="150" fill="#6b3603"/>
+	<path d="M100 670V250a150 150 0 0 1 150-150h524a150 150 0 0 1 150 150v420z" fill="url(#sky)"/>
+	<path d="M100 660h824v102a150 150 0 0 1-150 150H250a150 150 0 0 1-150-150z" fill="url(#lake)"/>
+	<path d="M236 660a108 108 0 0 1 216 0zM500 660a144 144 0 0 1 288 0z" fill="#fff6d8"/>
+	<path d="M262 702h164a11 11 0 0 1 0 22h-164a11 11 0 0 1 0-22zM528 702h232a11 11 0 0 1 0 22h-232a11 11 0 0 1 0-22zM294 756h100a11 11 0 0 1 0 22h-100a11 11 0 0 1 0-22zM564 756h160a11 11 0 0 1 0 22h-160a11 11 0 0 1 0-22zM324 810h40a11 11 0 0 1 0 22h-40a11 11 0 0 1 0-22zM602 810h84a11 11 0 0 1 0 22h-84a11 11 0 0 1 0-22z" fill="#ffd257"/>
+	<path d="M496 152L554 258L675 247L591 335L639 446L530 394L439 474L455 354L351 292L470 270zM278 196L286 249L338 262L290 286L293 339L255 301L206 321L230 273L196 232L249 241zM762 162L788 200L834 191L806 228L829 268L785 253L753 287L754 241L712 221L757 208z" fill="#1d1b17" stroke="#1d1b17" stroke-width="14" stroke-linejoin="round"/>
 </svg>

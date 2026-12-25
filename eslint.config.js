@@ -140,7 +140,7 @@ export default [
 	// Files that this fork adds have a header of their own
 	{
 		files: [
-			'tuxedit/**',
+			'carcosa/**',
 			'src/vs/base/browser/linux*.ts',
 			'src/vs/platform/windows/electron-main/linuxlike.ts',
 			'src/vs/workbench/contrib/codeEditor/electron-browser/primarySelection.ts',

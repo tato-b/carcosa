@@ -157,8 +157,8 @@ const electronAssetResolver = electronFeed
 export const config = {
 	version: electronVersion,
 	productAppName: product.nameLong,
-	companyName: 'The Tuxedit contributors',
-	copyright: 'Copyright (C) 2015 - present Microsoft Corporation, and the Tuxedit contributors',
+	companyName: 'The Carcosa contributors',
+	copyright: 'Copyright (C) 2015 - present Microsoft Corporation, and the Carcosa contributors',
 	darwinExecutable: product.nameShort,
 	darwinIcon: 'resources/darwin/code.icns',
 	darwinBundleIdentifier: product.darwinBundleIdentifier,
@@ -203,7 +203,7 @@ export const config = {
 		// Default icon with specified names
 		...darwinBundleDocumentTypes({
 			'Clojure source code': ['clj', 'cljs', 'cljx', 'clojure'],
-			'Tuxedit workspace file': 'code-workspace',
+			'Carcosa workspace file': 'code-workspace',
 			'CoffeeScript source code': 'coffee',
 			'Comma Separated Values': 'csv',
 			'CMake script': 'cmake',

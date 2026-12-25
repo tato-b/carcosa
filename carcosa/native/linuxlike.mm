@@ -1,5 +1,5 @@
 /*---------------------------------------------------------------------------------------------
- *  Copyright (c) the Tuxedit contributors. All rights reserved.
+ *  Copyright (c) the Carcosa contributors. All rights reserved.
  *  Licensed under the MIT License. See LICENSE.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
@@ -457,7 +457,7 @@ static void stayInactive(id, SEL, BOOL) { }
 static void stayInactiveNow(id, SEL) { }
 
 static void setupTests(Class window) {
-	if (!getenv("TUXEDIT_TEST_BACKGROUND")) {
+	if (!getenv("CARCOSA_TEST_BACKGROUND")) {
 		return;
 	}
 	NSApp.activationPolicy = NSApplicationActivationPolicyAccessory;

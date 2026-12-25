@@ -63,4 +63,4 @@ dist
 # Local toolchain and notes of this fork
 /.toolchain/
 /NOTES.local.md
-/tuxedit/local.env
+/carcosa/local.env

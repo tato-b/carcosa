@@ -358,7 +358,7 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
 			const policyDest = gulp.src('.build/policies/darwin/**', { base: '.build/policies/darwin' })
 				.pipe(rename(f => f.dirname = `policies/${f.dirname}`));
 			const fonts = gulp.src('resources/fonts/**', { base: '.' });
-			const linuxLike = gulp.src('.build/tuxedit/linuxlike.node', { base: '.build/tuxedit' }); // made by tuxedit/native/build.sh
+			const linuxLike = gulp.src('.build/carcosa/linuxlike.node', { base: '.build/carcosa' }); // made by carcosa/native/build.sh
 			all = merge(all, shortcut, policyDest, fonts, linuxLike);
 		}
 
