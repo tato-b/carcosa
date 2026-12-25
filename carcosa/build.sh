@@ -59,5 +59,8 @@ if [ -n "$install" ]; then
 	ditto "$app" "$target/$name.app.new"
 	rm -rf "$target/$name.app"
 	mv "$target/$name.app.new" "$target/$name.app"
+	# The build dates every version 1980, and macOS would go on showing the icon of the one before
+	touch "$target/$name.app"
+	/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$target/$name.app"
 	echo "Installed $target/$name.app"
 fi
