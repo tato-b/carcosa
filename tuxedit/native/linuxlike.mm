@@ -279,6 +279,10 @@ static NSEvent* keyEvent(NSEvent* event, NSEventModifierFlags flags, unsigned sh
 			}
 		}
 	}
+	// Control with Space makes a NUL. AppKit raises an exception when an event that was made with it gets into the queue
+	if ([characters isEqual:@"\0"]) {
+		characters = plain;
+	}
 	return [NSEvent keyEventWithType:event.type location:event.locationInWindow modifierFlags:flags timestamp:event.timestamp windowNumber:event.windowNumber context:nil
 		characters:characters charactersIgnoringModifiers:plain isARepeat:isFlags ? NO : event.isARepeat keyCode:keyCode];
 }

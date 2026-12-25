@@ -42,6 +42,9 @@ static napi_value key(napi_env env, napi_callback_info info) {
 		characters = sample.characters ?: @"";
 		unmodified = sample.charactersIgnoringModifiers ?: @"";
 		CFRelease(event);
+		if ([characters isEqual:@"\0"]) { // AppKit can't queue such an event. Real ones have another origin
+			characters = unmodified;
+		}
 	}
 	[NSApp postEvent:[NSEvent keyEventWithType:type location:NSZeroPoint modifierFlags:flags timestamp:NSProcessInfo.processInfo.systemUptime windowNumber:window.windowNumber context:nil characters:characters charactersIgnoringModifiers:unmodified isARepeat:NO keyCode:code] atStart:NO];
 	return nullptr;
@@ -97,8 +100,19 @@ static void isolatePasteboard() {
 	method_setImplementation(method, imp_implementationWithBlock(^(id) { return own; }));
 }
 
+// AppKit ends the application on an exception without a word about it
+static void explainExceptions() {
+	Method method = class_getInstanceMethod(NSApplication.class, @selector(reportException:));
+	auto original = (void (*)(id, SEL, NSException*))method_getImplementation(method);
+	method_setImplementation(method, imp_implementationWithBlock(^(NSApplication* app, NSException* exception) {
+		fprintf(stderr, "Exception: %s\n%s\n", exception.description.UTF8String, [exception.callStackSymbols componentsJoinedByString:@"\n"].UTF8String);
+		original(app, @selector(reportException:), exception);
+	}));
+}
+
 static napi_value init(napi_env env, napi_value exports) {
 	isolatePasteboard();
+	explainExceptions();
 	napi_property_descriptor properties[] = {
 		{ "key", nullptr, key, nullptr, nullptr, nullptr, napi_default, nullptr },
 		{ "mouse", nullptr, mouse, nullptr, nullptr, nullptr, napi_default, nullptr },
