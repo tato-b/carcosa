@@ -9,7 +9,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, utimes, writeFile
 import { tmpdir } from 'os';
 import { promisify } from 'util';
 import { join } from '../../../../base/common/path.js';
-import { isLinux } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 import { buildInstallRemoteCliFromCacheCommand } from '../../node/remoteAgentHostCliCache.js';
 import { shellEscape } from '../../node/sshRemoteAgentHostHelpers.js';

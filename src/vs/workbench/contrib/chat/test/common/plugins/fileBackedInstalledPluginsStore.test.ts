@@ -9,7 +9,7 @@ import { VSBuffer, VSBufferReadable, VSBufferReadableStream } from '../../../../
 import { Emitter, Event } from '../../../../../../base/common/event.js';
 import { Schemas } from '../../../../../../base/common/network.js';
 import { waitForState } from '../../../../../../base/common/observable.js';
-import { isLinux, isWindows } from '../../../../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isWindows } from '../../../../../../base/common/platform.js';
 import { URI } from '../../../../../../base/common/uri.js';
 import { runWithFakedTimers } from '../../../../../../base/test/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../../base/test/common/utils.js';

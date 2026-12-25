@@ -780,7 +780,7 @@ suite('CopilotShellTools', () => {
 		const result = await bashTool.handler!({ command: 'echo first', timeout: 1 }, invocation) as ToolResultObject;
 
 		assert.strictEqual(result.resultType, 'failure');
-		assert.strictEqual(terminalManager.sentTexts[0].options.bracketedPasteMode, platform.isMacintosh);
+		assert.strictEqual(terminalManager.sentTexts[0].options.bracketedPasteMode, platform.isMacintoshHost);
 		assert.strictEqual(terminalManager.sentTexts[1].options.bracketedPasteMode, undefined);
 	});
 
@@ -1039,7 +1039,7 @@ suite('CopilotShellTools', () => {
 		}
 		const createdFiles = new Map<string, string>();
 		const configuredReadPath = '/tools/custom';
-		const fileSystemKey = platform.isMacintosh ? AgentHostSandboxKey.MacFileSystem : AgentHostSandboxKey.LinuxFileSystem;
+		const fileSystemKey = platform.isMacintoshHost ? AgentHostSandboxKey.MacFileSystem : AgentHostSandboxKey.LinuxFileSystem;
 		const { instantiationService, terminalManager, agentConfigurationService } = createServices({ sandboxEnabled: true, createdFiles });
 		agentConfigurationService.setSandboxValue(fileSystemKey, { allowRead: [configuredReadPath] });
 		const shellManager = disposables.add(instantiationService.createInstance(ShellManager, URI.parse('copilot:/session-1'), TEST_CHAT_URI, URI.parse('copilot:/session-1'), URI.file('/workspace/test-workspace')));

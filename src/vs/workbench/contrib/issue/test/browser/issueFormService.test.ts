@@ -45,6 +45,8 @@ import { registerTestIframe } from '../../../../../base/test/browser/testWindow.
 
 suite('IssueFormService', () => {
 	const store = ensureNoDisposablesAreLeakedInTestSuite();
+	// The choice of a repository is there for the one of upstream only
+	setup(() => { stub(product, 'reportIssueUrl').value('https://github.com/microsoft/vscode/issues/new'); });
 	teardown(() => restore());
 
 	function capturedScreenshot(screenshot: IIssueReporterScreenshot, id = 'screenshot'): IssueReporterAttachment {

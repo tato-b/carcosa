@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
-import { isLinux } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 import type { ISessionFileDiff } from '../../common/state/sessionState.js';
 import { dedupeSessionFileDiffs } from '../../node/agentHostMultiRootDiff.js';

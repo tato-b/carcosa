@@ -8,7 +8,7 @@ import { getZoomFactor, setZoomFactor } from '../../../base/browser/browser.js';
 import { $, append } from '../../../base/browser/dom.js';
 import { mainWindow } from '../../../base/browser/window.js';
 import { toDisposable } from '../../../base/common/lifecycle.js';
-import { isMacintosh } from '../../../base/common/platform.js';
+import { isMacintosh, isMacintoshHost } from '../../../base/common/platform.js';
 import { mock } from '../../../base/test/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../base/test/common/utils.js';
 import { TestConfigurationService } from '../../../platform/configuration/test/common/testConfigurationService.js';
@@ -102,7 +102,7 @@ suite('Sessions - Native Titlebar Part', () => {
 			custom: marked('custom'),
 			hidden: marked('hidden'),
 		}, {
-			native: { marked: false, controls: 0 },
+			native: isMacintoshHost ? { marked: true, controls: 3 } : { marked: false, controls: 0 }, // Electron has native ones on Linux only
 			custom: { marked: true, controls: 3 },
 			hidden: { marked: false, controls: 0 },
 		});

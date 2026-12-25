@@ -40,7 +40,7 @@ import { CustomMenubarControl } from '../../../../browser/parts/titlebar/menubar
 import { HoverPosition } from '../../../../../base/browser/ui/hover/hoverWidget.js';
 import { TestInstantiationService } from '../../../../../platform/instantiation/test/common/instantiationServiceMock.js';
 import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '../../../../../platform/window/common/window.js';
-import { isMacintosh, isWeb } from '../../../../../base/common/platform.js';
+import { isMacintosh, isMacintoshHost, isWeb } from '../../../../../base/common/platform.js';
 import { setFullscreen } from '../../../../../base/browser/browser.js';
 
 function stubMenubarServices(instantiationService: TestInstantiationService): void {
@@ -1006,7 +1006,7 @@ suite('ActivitybarPart', () => {
 				customTitleBarVisibility: 'auto',
 			};
 			const precondition = new TestConfigurationService({ window: { menuBarVisibility: 'compact', ...windowConfig } });
-			if (isWeb || isMacintosh) {
+			if (isWeb || isMacintosh || isMacintoshHost /* always has the custom title bar */) {
 				this.skip();
 			}
 			assert.deepStrictEqual({ nativeTitlebar: hasNativeTitlebar(precondition), nativeMenu: hasNativeMenu(precondition), menuBarVisibility: getMenuBarVisibility(precondition) }, { nativeTitlebar: true, nativeMenu: false, menuBarVisibility: 'compact' });

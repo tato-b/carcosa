@@ -9,7 +9,7 @@ import { DeferredPromise } from '../../../../../base/common/async.js';
 import { createStringDataTransferItem, VSDataTransfer } from '../../../../../base/common/dataTransfer.js';
 import { HierarchicalKind } from '../../../../../base/common/hierarchicalKind.js';
 import { Mimes } from '../../../../../base/common/mime.js';
-import { isLinux, isNative } from '../../../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isNative } from '../../../../../base/common/platform.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { mock } from '../../../../../base/test/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';

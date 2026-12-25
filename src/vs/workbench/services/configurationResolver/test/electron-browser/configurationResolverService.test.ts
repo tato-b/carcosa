@@ -10,7 +10,7 @@ import { Disposable, IDisposable } from '../../../../../base/common/lifecycle.js
 import { Schemas } from '../../../../../base/common/network.js';
 import { IPath, normalize } from '../../../../../base/common/path.js';
 import * as platform from '../../../../../base/common/platform.js';
-import { isLinux, isMacintosh, isWindows } from '../../../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isMacintoshHost as isMacintosh, isWindows } from '../../../../../base/common/platform.js';
 import { isObject } from '../../../../../base/common/types.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';

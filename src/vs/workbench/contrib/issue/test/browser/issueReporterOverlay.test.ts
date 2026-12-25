@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
-import { spy, stub } from 'sinon';
+import { SinonStub, spy, stub } from 'sinon';
 import { IContextMenuDelegate } from '../../../../../base/browser/contextmenu.js';
 import { addDisposableListener } from '../../../../../base/browser/dom.js';
 import { mainWindow } from '../../../../../base/browser/window.js';
@@ -69,6 +69,12 @@ class TestContextViewService implements IContextViewService {
 
 suite('IssueReporterOverlay', () => {
 	const store = ensureNoDisposablesAreLeakedInTestSuite();
+
+	// The choice of a repository is there for the one of upstream only
+	let reportIssueUrl: SinonStub;
+	setup(() => { reportIssueUrl = stub(product, 'reportIssueUrl').value('https://github.com/microsoft/vscode/issues/new'); });
+	teardown(() => reportIssueUrl.restore());
+
 	const screenshot = { dataUrl: issueReporterImageFixture, width: 48, height: 32 };
 	const annotatedScreenshot = { dataUrl: 'data:image/png;base64,YW5ub3RhdGVk', width: 24, height: 16 };
 	const attachment: IIssueReporterFileAttachment = { filePath: '/owned/bundle.zip', name: 'bundle.zip', mimeType: 'application/zip' };

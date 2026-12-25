@@ -14,7 +14,7 @@ import { runWithFakedTimers } from '../../../base/test/common/timeTravelSchedule
 import { Emitter, Event } from '../../../base/common/event.js';
 import { IHostService } from '../../../workbench/services/host/browser/host.js';
 import { DisposableStore, toDisposable } from '../../../base/common/lifecycle.js';
-import { isMacintosh, isNative } from '../../../base/common/platform.js';
+import { isMacintosh, isMacintoshHost, isNative } from '../../../base/common/platform.js';
 import { mock, upcastPartial } from '../../../base/test/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../base/test/common/utils.js';
 import { ConfigurationTarget } from '../../../platform/configuration/common/configuration.js';
@@ -859,7 +859,7 @@ suite('Sessions - Titlebar Part', () => {
 	test('the application menu can show only with the custom title bar of Windows and Linux, including with the custom menu style the Agents window uses by default', () => {
 		const canShow = Object.fromEntries(['custom', 'native'].map(titleBarStyle => [titleBarStyle, canShowApplicationMenu(new TestConfigurationService({ window: { titleBarStyle, menuStyle: 'custom' } }))]));
 
-		assert.deepStrictEqual(canShow, { custom: isNative && !isMacintosh, native: false });
+		assert.deepStrictEqual(canShow, { custom: isNative && !isMacintosh, native: isNative && isMacintoshHost /* always has the custom title bar */ });
 	});
 
 	test('the application menu keeps Open Recent current while window.menuBarVisibility hides the menu bar of other windows', async () => {

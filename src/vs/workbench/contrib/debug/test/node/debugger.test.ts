@@ -167,8 +167,8 @@ suite('Debug - Debugger', () => {
 			this.skip(); //TODO@debug this test fails when run in node.js environments
 		}
 		const ae = ExecutableDebugAdapter.platformAdapterExecutable([extensionDescriptor1, extensionDescriptor2], 'mock')!;
-		assert.strictEqual(ae.command, platform.isLinux ? 'linuxRuntime' : (platform.isMacintosh ? 'osxRuntime' : 'winRuntime'));
-		const xprogram = platform.isLinux ? 'linuxProgram' : (platform.isMacintosh ? 'osxProgram' : 'winProgram');
+		assert.strictEqual(ae.command, platform.isLinuxHost ? 'linuxRuntime' : (platform.isMacintoshHost ? 'osxRuntime' : 'winRuntime'));
+		const xprogram = platform.isLinuxHost ? 'linuxProgram' : (platform.isMacintoshHost ? 'osxProgram' : 'winProgram');
 		assert.deepStrictEqual(ae.args, ['rarg', normalize('/e2/b/c/') + xprogram, 'parg']);
 	});
 

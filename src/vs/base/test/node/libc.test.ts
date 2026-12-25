@@ -12,13 +12,13 @@ suite('libc', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
 
 	test('non-Linux platforms return undefined', () => {
-		if (!Platform.isLinux) {
+		if (!Platform.isLinuxHost) {
 			assert.strictEqual(detectLibcSync(), undefined);
 		}
 	});
 
 	test('Linux returns one of the two known values', () => {
-		if (Platform.isLinux) {
+		if (Platform.isLinuxHost) {
 			const family = detectLibcSync();
 			assert.ok(family === 'glibc' || family === 'musl', `unexpected libc family: ${family}`);
 		}

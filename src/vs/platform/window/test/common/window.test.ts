@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
-import { isLinux, isWeb } from '../../../../base/common/platform.js';
+import { isLinuxHost, isMacintoshHost, isWeb } from '../../../../base/common/platform.js';
 import { URI } from '../../../../base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 import { extractChatSessionToOpen, getMacOSWindowControlsPosition, getWindowControlsStyle, isValidCopilotCliSessionId, parseExternalAgentsWindowNewSessionLinkUri, WindowControlsStyle } from '../../common/window.js';
@@ -14,7 +14,7 @@ suite('window', () => {
 
 	ensureNoDisposablesAreLeakedInTestSuite();
 
-	(isLinux && !isWeb ? test : test.skip)('defaults to native window controls on Linux and honors the configured style', () => {
+	(isLinuxHost && !isWeb ? test : test.skip)('defaults to native window controls on Linux and honors the configured style', () => {
 		assert.deepStrictEqual([
 			{},
 			{ controlsStyle: 'native' },
@@ -27,6 +27,22 @@ suite('window', () => {
 			WindowControlsStyle.CUSTOM,
 			WindowControlsStyle.HIDDEN,
 			WindowControlsStyle.NATIVE,
+		]);
+	});
+
+	(isMacintoshHost && !isWeb ? test : test.skip)('has custom window controls on macOS, whatever the style of the title bar', () => {
+		assert.deepStrictEqual([
+			{},
+			{ controlsStyle: 'native' },
+			{ controlsStyle: 'custom' },
+			{ controlsStyle: 'hidden' },
+			{ titleBarStyle: 'native' },
+		].map(window => getWindowControlsStyle(new TestConfigurationService({ window }))), [
+			WindowControlsStyle.CUSTOM,
+			WindowControlsStyle.CUSTOM,
+			WindowControlsStyle.CUSTOM,
+			WindowControlsStyle.HIDDEN,
+			WindowControlsStyle.CUSTOM,
 		]);
 	});
 

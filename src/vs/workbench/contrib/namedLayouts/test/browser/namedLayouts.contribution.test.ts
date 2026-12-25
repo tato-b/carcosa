@@ -7,7 +7,7 @@ import assert from 'assert';
 import { Menu, unthemedMenuStyles } from '../../../../../base/browser/ui/menu/menu.js';
 import { mainWindow } from '../../../../../base/browser/window.js';
 import { Emitter } from '../../../../../base/common/event.js';
-import { isWeb } from '../../../../../base/common/platform.js';
+import { isMacintoshHost, isWeb } from '../../../../../base/common/platform.js';
 import { upcastPartial } from '../../../../../base/test/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
 import { TestCommandService } from '../../../../../editor/test/browser/editorTestServices.js';
@@ -188,8 +188,8 @@ suite('NamedLayoutsContribution', () => {
 			native: entries({ window: { menuStyle: 'native', titleBarStyle: 'native' } }).map(({ title }) => title),
 		}, {
 			custom: ['R&D', 'RD'],
-			// A native context menu escapes the ampersands itself. On the web, context menus are always custom
-			native: isWeb ? ['R&&D', 'RD'] : ['R&D', 'RD'],
+			// A native context menu escapes the ampersands itself. On the web and with the title bar of this fork on macOS, context menus are always custom
+			native: isWeb || isMacintoshHost ? ['R&&D', 'RD'] : ['R&D', 'RD'],
 		});
 	});
 

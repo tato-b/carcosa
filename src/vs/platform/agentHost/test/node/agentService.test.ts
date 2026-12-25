@@ -29,7 +29,7 @@ import { Schemas } from '../../../../base/common/network.js';
 import { constObservable, waitForState, type IReader } from '../../../../base/common/observable.js';
 import { join } from '../../../../base/common/path.js';
 import { extUriBiasedIgnorePathCase, isEqual, isEqualOrParent, joinPath } from '../../../../base/common/resources.js';
-import { isLinux, isWindows } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isWindows } from '../../../../base/common/platform.js';
 import { URI } from '../../../../base/common/uri.js';
 import { generateUuid } from '../../../../base/common/uuid.js';
 import { mock } from '../../../../base/test/common/mock.js';

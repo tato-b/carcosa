@@ -16,7 +16,7 @@ import { CancellationToken, CancellationTokenSource } from '../../../../base/com
 import { isCancellationError } from '../../../../base/common/errors.js';
 import { FileAccess, Schemas } from '../../../../base/common/network.js';
 import { join } from '../../../../base/common/path.js';
-import { isLinux, isWindows } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isWindows } from '../../../../base/common/platform.js';
 import { consumeStream } from '../../../../base/common/stream.js';
 import { URI, UriComponents } from '../../../../base/common/uri.js';
 import { BufferReader, BufferWriter, deserialize, serialize } from '../../../../base/parts/ipc/common/ipc.js';

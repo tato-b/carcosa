@@ -92,7 +92,7 @@ suite('FrostedGlassContribution', () => {
 			opacity: properties[LayoutSettings.MODERN_UI_FROSTED_GLASS_OPACITY].default,
 			agentsOpacity: properties[LayoutSettings.MODERN_UI_FROSTED_GLASS_OPACITY].agentsWindow,
 		}, {
-			enabled: true,
+			enabled: false,
 			agentsWindow: undefined,
 			opacity: 80,
 			agentsOpacity: undefined,

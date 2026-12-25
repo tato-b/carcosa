@@ -104,7 +104,7 @@ flakySuite('BackupMainService', () => {
 	}
 
 	function sanitizePath(p: string): string {
-		return platform.isLinux ? p : p.toLowerCase();
+		return platform.isLinuxHost ? p : p.toLowerCase();
 	}
 
 	const fooFile = URI.file(platform.isWindows ? 'C:\\foo' : '/foo');
@@ -495,8 +495,8 @@ flakySuite('BackupMainService', () => {
 			await service.initialize();
 
 			const json = readWorkspacesMetadata();
-			assert.strictEqual(json.workspaces.length, platform.isLinux ? 3 : 1);
-			if (platform.isLinux) {
+			assert.strictEqual(json.workspaces.length, platform.isLinuxHost ? 3 : 1);
+			if (platform.isLinuxHost) {
 				assert.deepStrictEqual(json.workspaces.map(r => r.configURIPath), [URI.file(workspacePath).toString(), URI.file(workspacePath1).toString(), URI.file(workspacePath2).toString()]);
 			} else {
 				assert.deepStrictEqual(json.workspaces.map(r => r.configURIPath), [URI.file(workspacePath).toString()], 'should return the first duplicated entry');
@@ -549,12 +549,12 @@ flakySuite('BackupMainService', () => {
 	});
 
 	suite('getWorkspaceHash', () => {
-		(platform.isLinux ? test.skip : test)('should ignore case on Windows and Mac', () => {
+		(platform.isLinuxHost ? test.skip : test)('should ignore case on Windows and Mac', () => {
 			const assertFolderHash = (uri1: URI, uri2: URI) => {
 				assert.strictEqual(service.testGetFolderHash(toFolderBackupInfo(uri1)), service.testGetFolderHash(toFolderBackupInfo(uri2)));
 			};
 
-			if (platform.isMacintosh) {
+			if (platform.isMacintoshHost) {
 				assertFolderHash(URI.file('/foo'), URI.file('/FOO'));
 			}
 
@@ -569,7 +569,7 @@ flakySuite('BackupMainService', () => {
 			service.registerFolderBackup(toFolderBackupInfo(fooFile));
 			service.registerFolderBackup(toFolderBackupInfo(URI.file(fooFile.fsPath.toUpperCase())));
 
-			if (platform.isLinux) {
+			if (platform.isLinuxHost) {
 				assert.strictEqual(service.testGetFolderBackups().length, 2);
 			} else {
 				assert.strictEqual(service.testGetFolderBackups().length, 1);
@@ -580,7 +580,7 @@ flakySuite('BackupMainService', () => {
 			service.registerWorkspaceBackup(toWorkspaceBackupInfo(fooFile.fsPath));
 			service.registerWorkspaceBackup(toWorkspaceBackupInfo(fooFile.fsPath.toUpperCase()));
 
-			if (platform.isLinux) {
+			if (platform.isLinuxHost) {
 				assert.strictEqual(service.testGetWorkspaceBackups().length, 2);
 			} else {
 				assert.strictEqual(service.testGetWorkspaceBackups().length, 1);

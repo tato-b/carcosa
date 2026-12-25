@@ -6,7 +6,7 @@
 import assert from 'assert';
 import * as glob from '../../common/glob.js';
 import { sep } from '../../common/path.js';
-import { isLinux, isMacintosh, isWindows } from '../../common/platform.js';
+import { isLinuxHost as isLinux, isMacintoshHost as isMacintosh, isWindows } from '../../common/platform.js';
 import { URI } from '../../common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
 

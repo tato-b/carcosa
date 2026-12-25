@@ -6,7 +6,7 @@
 import { notStrictEqual, ok, strictEqual } from 'assert';
 import { getActiveWindow } from '../../../../../base/browser/dom.js';
 import { mainWindow } from '../../../../../base/browser/window.js';
-import { isLinux } from '../../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../../base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
 import { EDITOR_FONT_DEFAULTS } from '../../../../../editor/common/config/fontInfo.js';
 import { ConfigurationTarget, IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';

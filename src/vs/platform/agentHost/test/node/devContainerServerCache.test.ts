@@ -9,7 +9,7 @@ import { chmod, lstat, mkdtemp, mkdir, readFile, readlink, readdir, rm, stat, sy
 import { tmpdir } from 'os';
 import { promisify } from 'util';
 import { join } from '../../../../base/common/path.js';
-import { isLinux } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 import { buildCreateDevContainerCacheCommand, buildLinkDevContainerServerCacheCommand, canAddDevContainerServerCacheMount, getDevContainerCliCachePath, getDevContainerServerCachePath } from '../../node/devContainerServerCache.js';
 

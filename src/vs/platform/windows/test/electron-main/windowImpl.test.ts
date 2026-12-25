@@ -6,7 +6,7 @@
 import assert from 'assert';
 import type { BrowserWindow, BrowserWindowConstructorOptions, WebContents } from 'electron';
 import sinon from 'sinon';
-import { isMacintosh, isWindows } from '../../../../base/common/platform.js';
+import { isMacintosh, isMacintoshHost, isWindows } from '../../../../base/common/platform.js';
 import { upcastPartial } from '../../../../base/test/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 import { IConfigurationService } from '../../../configuration/common/configuration.js';
@@ -98,6 +98,8 @@ suite('BaseWindow - window controls overlay', () => {
 			on,
 			removeListener,
 			setSheetOffset: sinon.stub(),
+			isDestroyed: () => false,
+			getNativeWindowHandle: () => Buffer.alloc(0),
 			setWindowButtonPosition,
 			setTitleBarOverlay,
 		});
@@ -248,6 +250,8 @@ suite('BaseWindow - hidden window mode', () => {
 			on,
 			removeListener,
 			setSheetOffset: sinon.stub(),
+			isDestroyed: () => false,
+			getNativeWindowHandle: () => Buffer.alloc(0),
 			isMinimized: () => false,
 			maximize,
 			show,
@@ -315,7 +319,7 @@ suite('BaseWindow - hidden window mode', () => {
 		const bounds = { x: 10, y: 20, width: 800, height: 600 };
 		window.applyState({ ...bounds, mode: getAuxiliaryWindowRestoreMode(WindowMode.Normal) }, true);
 
-		assert.deepStrictEqual([setBounds.args, maximize.callCount, show.callCount], [isMacintosh || isWindows ? [[bounds]] : [], 0, 0]);
+		assert.deepStrictEqual([setBounds.args, maximize.callCount, show.callCount], [isMacintoshHost || isWindows ? [[bounds]] : [], 0, 0]);
 	});
 
 	for (const hidden of [false, true]) {

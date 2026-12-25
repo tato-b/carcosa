@@ -5,7 +5,7 @@
 
 import { deepEqual } from 'assert';
 import { release } from 'os';
-import { isLinux, isMacintosh, isWindows } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux, isMacintoshHost as isMacintosh, isWindows } from '../../../../base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 import { IMassagedMessageBoxOptions, massageMessageBoxOptions } from '../../electron-main/dialogMainUtils.js';
 import product from '../../../product/common/product.js';

@@ -6,7 +6,7 @@
 import assert from 'assert';
 import { EnvironmentMainService } from '../../electron-main/environmentMainService.js';
 import product from '../../../product/common/product.js';
-import { isLinux } from '../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
 
 suite('EnvironmentMainService', () => {

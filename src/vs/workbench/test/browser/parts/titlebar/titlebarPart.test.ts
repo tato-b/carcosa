@@ -27,7 +27,7 @@ import { IContextMenuService } from '../../../../../platform/contextview/browser
 import { IThemeService } from '../../../../../platform/theme/common/themeService.js';
 import { TestColorTheme, TestThemeService } from '../../../../../platform/theme/test/common/testThemeService.js';
 import { IUpdateService, StateType } from '../../../../../platform/update/common/update.js';
-import { isMacintosh, isWeb } from '../../../../../base/common/platform.js';
+import { isMacintosh, isMacintoshHost, isWeb } from '../../../../../base/common/platform.js';
 import { getMenuBarVisibility, hasNativeMenu } from '../../../../../platform/window/common/window.js';
 import { CustomMenubarControl } from '../../../../browser/parts/titlebar/menubarControl.js';
 import { BrowserTitlebarPart } from '../../../../browser/parts/titlebar/titlebarPart.js';
@@ -404,7 +404,7 @@ suite('Workbench - Titlebar Part', () => {
 
 	function isHandoffSupported(configurationService: TestConfigurationService): boolean {
 		// The custom title bar visibility setting does not apply on web, and native macOS always uses the native menu.
-		return !isWeb && !isMacintosh && !hasNativeMenu(configurationService) && getMenuBarVisibility(configurationService) === 'compact';
+		return !isWeb && !isMacintosh && !isMacintoshHost /* always has the custom title bar */ && !hasNativeMenu(configurationService) && getMenuBarVisibility(configurationService) === 'compact';
 	}
 
 	function setSetting(configurationService: TestConfigurationService, key: string, value: string): void {

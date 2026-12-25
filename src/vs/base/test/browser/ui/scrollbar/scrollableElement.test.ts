@@ -8,7 +8,7 @@ import { getZoomFactor, isChrome, setZoomFactor } from '../../../../browser/brow
 import { StandardWheelEvent } from '../../../../browser/mouseEvent.js';
 import { MouseWheelClassifier } from '../../../../browser/ui/scrollbar/scrollableElement.js';
 import { mainWindow } from '../../../../browser/window.js';
-import { isLinux } from '../../../../common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
 
 export type IMouseWheelEvent = [number, number, number];

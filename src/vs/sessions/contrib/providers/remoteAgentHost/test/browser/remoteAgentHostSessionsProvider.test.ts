@@ -100,7 +100,7 @@ import { ISessionsRecentWorkspacesService } from '../../../../../../workbench/co
 import { MockLabelService } from '../../../../../../workbench/services/label/test/common/mockLabelService.js';
 import { IUriIdentityService } from '../../../../../../platform/uriIdentity/common/uriIdentity.js';
 import { extUri, extUriIgnorePathCase, isEqual } from '../../../../../../base/common/resources.js';
-import { isLinux } from '../../../../../../base/common/platform.js';
+import { isLinuxHost as isLinux } from '../../../../../../base/common/platform.js';
 import { INewSessionComposerService, NewSessionComposerService } from '../../../../../../workbench/contrib/sessions/browser/newSessionComposerService.js';
 import { isIChatSessionFileChange2 } from '../../../../../../workbench/common/chatSessionFileChange.js';
 import { SessionsManagementService } from '../../../../../../workbench/contrib/sessions/browser/sessionsManagementService.js';
