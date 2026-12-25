@@ -18,10 +18,10 @@ for (const file of readdirSync(join(root, 'out'), { recursive: true })) {
 }
 
 // 2. The texts call the application by its own name. "VS Code" stays where it is about something else, such as an
-//    extension for VS Code.
+//    extension for VS Code. Extensions don't come from Microsoft.
 const other = String.raw`(?! (?:Insiders|Speech|Server|[Ee]xtensions?|Extensions? Marketplace|Marketplace|for the Web|for Web|API)\b)`;
 const names = new RegExp(`(?<!Remote )(?:Visual Studio Code|VS Code)${other}`, 'g');
-const rename = value => typeof value === 'string' ? value.replace(names, product.nameLong)
+const rename = value => typeof value === 'string' ? value.replace(names, product.nameLong).replace('are fetched from a Microsoft online service', 'are fetched from an online service')
 	: Array.isArray(value) ? value.map(rename)
 		: value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, rename(entry)]))
 			: value;

@@ -69,6 +69,7 @@ The setting `workbench.gnomeStyle` turns the shapes of GTK on (default) or off. 
 | `workbench.colorTheme` and its dark and light variants | Yaru Dark, Yaru Light | Colors of the Yaru theme, with the terminal palette of Adwaita Dark |
 | `workbench.experimental.modernUIEditorTabStyle` | `pill` | The nearest to the tabs of libadwaita |
 | Density and `workbench.modernUIFrostedGlass` | `compact`, `false` | GTK has neither gaps between panels nor glass |
+| `terminal.integrated.drawBoldTextInBrightColors` | `false` | So in GNOME Terminal |
 | `terminal.integrated.minimumContrastRatio` | `1` | GNOME Terminal shows the palette as it is |
 
 ## Kept as on macOS, with the reason

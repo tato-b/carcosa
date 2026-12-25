@@ -383,7 +383,7 @@
 	"src/vs/workbench/contrib/terminal/browser/terminalTabbedView.ts": "46a9c85d 9bf1d0cf",
 	"src/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.ts": "12b04efb 3de97ef3",
 	"src/vs/workbench/contrib/terminal/common/terminal.ts": "8da9dede a42da317",
-	"src/vs/workbench/contrib/terminal/common/terminalConfiguration.ts": "1045208f 17abf14c 48014e51 98090f05 e1a7305a f73989ef",
+	"src/vs/workbench/contrib/terminal/common/terminalConfiguration.ts": "1045208f 17abf14c 48014e51 98090f05 e1a7305a e43f8dc0 f73989ef",
 	"src/vs/workbench/contrib/terminal/common/terminalEnvironment.ts": "1269171c 13d92a3e f2588b46",
 	"src/vs/workbench/contrib/terminal/electron-browser/localTerminalBackend.ts": "7ef7d686 9f2eeac0",
 	"src/vs/workbench/contrib/terminal/electron-browser/terminal.contribution.ts": "0cd9b23f f2588b46",

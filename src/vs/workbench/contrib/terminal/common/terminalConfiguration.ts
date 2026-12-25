@@ -176,7 +176,7 @@ export const terminalConfiguration: IStringDictionary<IConfigurationPropertySche
 	[TerminalSettingId.DrawBoldTextInBrightColors]: {
 		description: localize('terminal.integrated.drawBoldTextInBrightColors', "Controls whether bold text in the terminal will always use the \"bright\" ANSI color variant."),
 		type: 'boolean',
-		default: true
+		default: !isMacintoshHost || isWeb // off in GNOME Terminal
 	},
 	[TerminalSettingId.FontFamily]: {
 		markdownDescription: localize('terminal.integrated.fontFamily', "Controls the font family of the terminal. Defaults to {0}'s value.", '`#editor.fontFamily#`'),
