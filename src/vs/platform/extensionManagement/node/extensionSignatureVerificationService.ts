@@ -3,11 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { createPublicKey, verify } from 'crypto';
+import { promises } from 'fs';
 import { getErrorMessage } from '../../../base/common/errors.js';
 import { isDefined } from '../../../base/common/types.js';
+import { buffer } from '../../../base/node/zip.js';
 import { TargetPlatform } from '../../extensions/common/extensions.js';
 import { createDecorator } from '../../instantiation/common/instantiation.js';
 import { ILogService, LogLevel } from '../../log/common/log.js';
+import product from '../../product/common/product.js';
 import { ITelemetryService } from '../../telemetry/common/telemetry.js';
 import { ExtensionSignatureVerificationCode } from '../common/extensionManagement.js';
 
@@ -48,6 +52,23 @@ export interface ExtensionSignatureVerificationResult {
 	readonly output?: string;
 }
 
+/**
+ * Verifies the signature that Open VSX makes: `.signature.sig` in the signature archive is the Ed25519 signature
+ * of the whole package. The public key comes with the application, not from the gallery.
+ */
+export async function verifyWithPublicKey(vsixFilePath: string, signatureArchiveFilePath: string, publicKey: string): Promise<ExtensionSignatureVerificationResult> {
+	let signature: Buffer;
+	try {
+		signature = await buffer(signatureArchiveFilePath, '.signature.sig');
+	} catch (error) {
+		return { code: ExtensionSignatureVerificationCode.SignatureIsMissing, didExecute: true, output: getErrorMessage(error) };
+	}
+
+	const key = createPublicKey({ key: Buffer.from(publicKey, 'base64'), format: 'der', type: 'spki' });
+	const valid = verify(null, await promises.readFile(vsixFilePath), key, signature);
+	return { code: valid ? ExtensionSignatureVerificationCode.Success : ExtensionSignatureVerificationCode.SignatureIsInvalid, didExecute: true };
+}
+
 export class ExtensionSignatureVerificationService implements IExtensionSignatureVerificationService {
 	declare readonly _serviceBrand: undefined;
 
@@ -67,6 +88,11 @@ export class ExtensionSignatureVerificationService implements IExtensionSignatur
 	}
 
 	private async resolveVsceSign(): Promise<typeof vsceSign> {
+		const publicKey = product.extensionsGallery?.signaturePublicKey;
+		if (publicKey) {
+			return { verify: (vsixFilePath, signatureArchiveFilePath) => verifyWithPublicKey(vsixFilePath, signatureArchiveFilePath, publicKey) };
+		}
+
 		const mod = '@vscode/vsce-sign';
 		return import(mod);
 	}

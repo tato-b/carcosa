@@ -43,7 +43,8 @@
 		"resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
 		"extensionUrlTemplate": "https://open-vsx.org/vscode/gallery/{publisher}/{name}/latest",
 		"controlUrl": "https://raw.githubusercontent.com/EclipseFdn/publish-extensions/refs/heads/master/extension-control/extensions.json",
-		"nlsBaseUrl": ""
+		"nlsBaseUrl": "",
+		"signaturePublicKey": "MCowBQYDK2VwAyEAje+vAaSS1zHV5WHCJSa5UXvxRo6+yerEU3IEmtuEuF4="
 	},
 	"linkProtectionTrustedDomains": [
 		"https://open-vsx.org"
