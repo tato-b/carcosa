@@ -48,6 +48,7 @@ import { IEditorTabContextMenuAdapter, IEditorTabContextMenuContext, registerEdi
 import { IAuxiliaryEditorPart, IEditorGroup } from '../../../../services/editor/common/editorGroupsService.js';
 import '../../../../contrib/modernUI/browser/media/tabs.css';
 import '../../../../contrib/modernUI/browser/connectedEditorTabs.js';
+import '../../../../contrib/gnomeStyle/browser/media/gnomeStyle.css';
 
 suite('MultiEditorTabsControl', () => {
 
@@ -466,6 +467,30 @@ suite('MultiEditorTabsControl', () => {
 				addTab: { isLast: true, terminalEditor: false, upperRow: false },
 			}))),
 		});
+	});
+
+	test('reserves the height that the tabs of the GNOME style have', async () => {
+		const group = connectedGroup();
+		const root = group.closest('.monaco-workbench')!;
+		root.classList.remove('modern-ui-connected-editor-tabs');
+
+		const results = [];
+		for (const gnomeStyle of [true, false]) {
+			root.classList.toggle('gnome-style', gnomeStyle);
+			for (const tabHeight of ['default', 'compact'] as const) {
+				const oldOptions = partOptions;
+				partOptions = { ...partOptions, tabHeight };
+				control.updateOptions(oldOptions, partOptions);
+				await layoutConnectedGroup(group, 600);
+				results.push({ gnomeStyle, tabHeight, reserved: control.getHeight(), rendered: container.querySelector<HTMLElement>('.tabs-and-actions-container')!.offsetHeight });
+			}
+		}
+		assert.deepStrictEqual(results, [
+			{ gnomeStyle: true, tabHeight: 'default', reserved: 42, rendered: 42 },
+			{ gnomeStyle: true, tabHeight: 'compact', reserved: 28, rendered: 28 },
+			{ gnomeStyle: false, tabHeight: 'default', reserved: 32, rendered: 32 },
+			{ gnomeStyle: false, tabHeight: 'compact', reserved: 28, rendered: 28 },
+		]);
 	});
 
 	test('Add Tab spacing matches adjacent tab fill insets without losing the terminal shoulder', async () => {

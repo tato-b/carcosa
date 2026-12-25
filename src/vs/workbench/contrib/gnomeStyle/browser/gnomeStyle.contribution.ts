@@ -11,7 +11,7 @@ import { ConfigurationScope, Extensions, IConfigurationRegistry } from '../../..
 import { Registry } from '../../../../platform/registry/common/platform.js';
 import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
 import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { GNOME_STYLE_SETTING, isGnomeStyle } from '../../../services/layout/browser/gnomeStyle.js';
+import { GNOME_STYLE_CLASS, GNOME_STYLE_SETTING, isGnomeStyle } from '../../../services/layout/browser/gnomeStyle.js';
 import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
 
 Registry.as<IConfigurationRegistry>(Extensions.Configuration).registerConfiguration({
@@ -54,7 +54,7 @@ class GnomeStyleContribution extends Disposable implements IWorkbenchContributio
 	}
 
 	private updateContainer(container: HTMLElement): void {
-		container.classList.toggle('gnome-style', isGnomeStyle(this.configurationService));
+		container.classList.toggle(GNOME_STYLE_CLASS, isGnomeStyle(this.configurationService));
 	}
 }
 

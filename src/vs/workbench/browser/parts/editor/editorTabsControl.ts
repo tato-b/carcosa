@@ -51,6 +51,7 @@ import { IManagedHoverTooltipMarkdownString } from '../../../../base/browser/ui/
 import { applyDragImage } from '../../../../base/browser/ui/dnd/dnd.js';
 import { EditorAddTabControl } from './editorAddTabControl.js';
 import { getEditorTabContextMenuAdapter } from './editorTabContextMenu.js';
+import { GNOME_STYLE_CLASS, GNOME_TAB_ROW_HEIGHT } from '../../../services/layout/browser/gnomeStyle.js';
 import { EditorTransferTarget, getGroupTransferVeto, IEditorTransferVeto, transferToNewWindow } from './editorTransferVeto.js';
 
 export class EditorCommandsContextActionRunner extends ActionRunner {
@@ -670,6 +671,9 @@ export abstract class EditorTabsControl extends Themable implements IEditorTabsC
 		if (usesModernMultiTabHeight || this.useModernUITabs) {
 			if (usesModernMultiTabHeight && this.parent.closest(CONNECTED_EDITOR_TABS_SELECTOR)) {
 				return (isCompact ? EditorTabsControl.EDITOR_TAB_HEIGHT.connectedCompact : EditorTabsControl.EDITOR_TAB_HEIGHT.connected) + 1;
+			}
+			if (usesModernMultiTabHeight && !isCompact && this.parent.closest(`.${GNOME_STYLE_CLASS}`)) {
+				return GNOME_TAB_ROW_HEIGHT;
 			}
 			return EditorTabsControl.getModernUITabRowHeight(isCompact);
 		}

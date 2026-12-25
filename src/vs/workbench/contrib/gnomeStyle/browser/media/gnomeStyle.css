@@ -180,6 +180,7 @@
 /* ---- Tabs: libadwaita's tab bar ---- */
 
 .gnome-style.modern-ui-tabs.monaco-workbench .part.editor > .content .editor-group-container > .title.tabs:not(.compact-height) {
+	/* The layout has to know the height too: GNOME_TAB_ROW_HEIGHT */
 	--editor-group-tab-height: 34px !important;
 }
 
