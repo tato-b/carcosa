@@ -4305,7 +4305,7 @@
       },
       {
         "view": "scm",
-        "contents": "%view.workbench.scm.missing.linux%",
+        "contents": "%view.workbench.scm.missing.mac%",
         "when": "config.git.enabled && git.missing && remoteName == '' && isLinux"
       },
       {
